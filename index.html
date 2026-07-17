@@ -19,6 +19,11 @@
   --danger:#f43f5e;
   --warning:#f59e0b;
   --gold:#fbbf24;
+  --tier-basico:#38bdf8;
+  --tier-intermedio:#34d399;
+  --tier-avanzado:#a78bfa;
+  --tier-experto:#fb7185;
+  --tier-boss:#fbbf24;
   --radius:16px;
   --radius-sm:10px;
 }
@@ -50,6 +55,7 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;}
 }
 .header-top{display:flex; align-items:center; justify-content:space-between; gap:10px;}
 .header-top h1{font-size:1.15rem; margin:0; line-height:1.3; background:linear-gradient(90deg,var(--accent2),var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.header-sub{font-size:.72rem; color:var(--text-dim); margin-top:2px;}
 .icon-btn{
   background:var(--panel-strong); border:1px solid var(--border); color:var(--text);
   border-radius:10px; width:38px; height:38px; font-size:1rem; cursor:pointer; flex-shrink:0;
@@ -65,25 +71,33 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;}
 /* ---------- Board ---------- */
 .board-section{margin-bottom:18px;}
 .section-title{font-size:.95rem; color:var(--text-dim); margin:0 0 10px 4px; font-weight:600;}
-.board{position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:8px; background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:12px;}
+.board{position:relative; display:grid; grid-template-columns:repeat(4,1fr); gap:7px; background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:12px;}
 .tile{
-  position:relative; background:rgba(255,255,255,.03); border:1px solid var(--border); border-radius:12px;
-  min-height:66px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  position:relative; background:rgba(255,255,255,.03); border:1px solid var(--border); border-left:3px solid var(--border); border-radius:12px;
+  min-height:60px; display:flex; flex-direction:column; align-items:center; justify-content:center;
   text-align:center; padding:4px; transition:background .3s, border-color .3s, opacity .3s;
 }
-.tile-num{font-weight:800; font-size:.85rem; color:var(--text);}
-.tile-emoji{font-size:1.15rem; line-height:1.2;}
-.tile-snake{font-size:.55rem; color:#ff8ba0; margin-top:2px; font-weight:600;}
+.tile-num{font-weight:800; font-size:.78rem; color:var(--text);}
+.tile-emoji{font-size:1.05rem; line-height:1.2;}
+.tile-snake{font-size:.5rem; color:#ff8ba0; margin-top:1px; font-weight:600;}
 .tile.visited{border-color:rgba(34,197,94,.45); background:rgba(34,197,94,.08);}
 .tile.active{border-color:var(--accent); box-shadow:0 0 0 3px rgba(124,92,255,.28); animation:glowPulse 1.8s infinite;}
 .tile.locked{opacity:.5;}
+.tile.tier-basico{border-left-color:var(--tier-basico);}
+.tile.tier-intermedio{border-left-color:var(--tier-intermedio);}
+.tile.tier-avanzado{border-left-color:var(--tier-avanzado);}
+.tile.tier-experto{border-left-color:var(--tier-experto);}
+.tile.tier-boss{border-left-color:var(--tier-boss);}
 #token{
-  position:absolute; width:30px; height:30px; display:flex; align-items:center; justify-content:center;
-  font-size:1.3rem; transition: top .6s cubic-bezier(.34,1.56,.64,1), left .6s cubic-bezier(.34,1.56,.64,1);
+  position:absolute; width:28px; height:28px; display:flex; align-items:center; justify-content:center;
+  font-size:1.2rem; transition: top .6s cubic-bezier(.34,1.56,.64,1), left .6s cubic-bezier(.34,1.56,.64,1);
   z-index:5; pointer-events:none;
 }
 #token.no-anim{transition:none;}
-.legend{font-size:.72rem; color:var(--text-dim); margin:8px 4px 0; line-height:1.5;}
+.legend{font-size:.72rem; color:var(--text-dim); margin:8px 4px 0; line-height:1.6;}
+.tier-key{display:flex; flex-wrap:wrap; gap:8px 14px; font-size:.68rem; color:var(--text-dim); margin:8px 4px 0;}
+.tier-key span{display:inline-flex; align-items:center; gap:5px;}
+.tier-dot{width:9px; height:9px; border-radius:50%; display:inline-block;}
 @keyframes glowPulse{0%,100%{box-shadow:0 0 0 3px rgba(124,92,255,.28);}50%{box-shadow:0 0 0 7px rgba(124,92,255,0);}}
 
 /* ---------- Layout ---------- */
@@ -106,6 +120,7 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;}
 .mission-head h2{margin:0 0 4px; font-size:1.05rem;}
 .badge{display:inline-block; font-size:.68rem; padding:2px 8px; border-radius:999px; background:rgba(124,92,255,.18); border:1px solid rgba(124,92,255,.35); color:#c8bcff; font-weight:700;}
 .badge-snake{background:rgba(244,63,94,.18); border-color:rgba(244,63,94,.4); color:#ffb3c0;}
+.badge-boss{background:rgba(251,191,36,.18); border-color:rgba(251,191,36,.4); color:#ffe4a3;}
 .mission-text{font-size:.92rem; line-height:1.55; color:var(--text); margin:10px 0 0;}
 
 /* ---------- Tables ---------- */
@@ -205,7 +220,7 @@ tbody tr:hover{background:rgba(255,255,255,.03);}
 .finish-emoji{font-size:3.4rem; animation:pop .5s ease both;}
 .finish-card h2{margin:8px 0 6px;}
 .finish-card p{color:var(--text-dim); font-size:.9rem; line-height:1.6; max-width:520px; margin:0 auto 14px;}
-.finish-stats{display:flex; justify-content:center; gap:22px; font-size:.9rem; margin-bottom:18px;}
+.finish-stats{display:flex; justify-content:center; gap:22px; font-size:.9rem; margin-bottom:18px; flex-wrap:wrap;}
 .footer{text-align:center; color:var(--text-dim); font-size:.75rem; margin-top:26px;}
 </style>
 </head>
@@ -218,11 +233,14 @@ tbody tr:hover{background:rgba(255,255,255,.03);}
 
   <header class="header">
     <div class="header-top">
-      <h1>🎮 SQL Server: La Aventura del Analista</h1>
-      <button class="icon-btn" data-action="restart-game" title="Reiniciar progreso">🔄</button>
+      <div>
+        <h1>🎮 SQL Server: La Aventura del Analista</h1>
+        <div class="header-sub" id="bankInfo">🎲 Banco de ejercicios · cada partida es diferente</div>
+      </div>
+      <button class="icon-btn" data-action="restart-game" title="Nueva partida (baraja de nuevo)">🔄</button>
     </div>
     <div class="stats-row">
-      <div class="stat">📍 Nivel <span id="statLevel">1</span>/8</div>
+      <div class="stat">📍 Nivel <span id="statLevel">1</span>/<span id="statTotal">18</span></div>
       <div class="stat xp-stat">⚡ XP: <span id="statXP">0</span>
         <div class="xp-bar-outer"><div class="xp-bar-inner" id="xpBarInner"></div></div>
       </div>
@@ -234,7 +252,8 @@ tbody tr:hover{background:rgba(255,255,255,.03);}
   <section class="board-section">
     <h2 class="section-title">🗺️ Tablero de la Aventura</h2>
     <div class="board" id="board"></div>
-    <p class="legend">🐍 2 fallos en un nivel = caída (más fuerte en niveles con serpiente) &nbsp;·&nbsp; 🪜 2 aciertos seguidos a la primera = saltas un nivel extra &nbsp;·&nbsp; 🛡️ Cada 100 XP ganas un escudo que evita una caída</p>
+    <p class="legend">🐍 2 fallos en una casilla = caída (más fuerte cerca del final de cada bloque) &nbsp;·&nbsp; 🪜 2 aciertos seguidos a la primera = saltas una casilla extra &nbsp;·&nbsp; 🛡️ Cada 100 XP ganas un escudo que evita una caída</p>
+    <div class="tier-key" id="tierKey"></div>
   </section>
 
   <main id="gameArea">
@@ -285,178 +304,669 @@ const TABLES = {
       [107,4,'2024-03-20',95000,'Completado'],
       [108,6,'2024-04-01',75000,'Completado'],
     ]
+  },
+  productos:{
+    name:'Productos',
+    columns:['ProductoID','NombreProducto','Categoria','Precio'],
+    rows:[
+      [1,'Teclado Mecánico','Tecnología',180000],
+      [2,'Mouse Inalámbrico','Tecnología',65000],
+      [3,'Silla Ergonómica','Oficina',450000],
+      [4,'Monitor 24 Pulgadas','Tecnología',620000],
+      [5,'Escritorio','Oficina',380000],
+      [6,'Lámpara LED','Oficina',95000],
+    ]
+  },
+  detallepedido:{
+    name:'DetallePedido',
+    columns:['DetalleID','PedidoID','ProductoID','Cantidad'],
+    rows:[
+      [1,101,1,1],[2,101,2,2],[3,102,4,1],[4,103,3,1],[5,104,2,3],[6,105,5,1],
+      [7,106,4,1],[8,106,1,2],[9,107,6,4],[10,108,2,1],[11,108,6,2],[12,103,6,1],
+    ]
+  },
+  empleados:{
+    name:'Empleados',
+    columns:['EmpleadoID','Nombre','Puesto','JefeID','Salario','Bono'],
+    rows:[
+      [1,'Sofía Ramírez','Gerente de Ventas',null,6200000,500000],
+      [2,'Diego Molina','Analista de Datos',1,4100000,null],
+      [3,'Valentina Cruz','Ejecutiva de Cuenta',1,3300000,150000],
+      [4,'Andrés Rojas','Gerente de Soporte',null,5800000,null],
+      [5,'Camila Ortiz','Analista de Soporte',4,3100000,100000],
+      [6,'Felipe Vargas','Analista de Soporte',4,3050000,null],
+    ]
   }
 };
 
 /* =========================================================
-   NIVELES
+   BANCO DE NIVELES (32 ejercicios en 5 dificultades)
    ========================================================= */
-const LEVELS = [
+const BASICO = [
 {
-  id:1, emoji:'🔍', title:'Nivel 1 · Primeros pasos con SELECT',
+  id:'B1', emoji:'🔍', title:'SELECT con columnas específicas',
   mission:'📋 El equipo de marketing está armando una campaña y solo necesita el nombre y la ciudad de cada cliente. Nada de datos de más — el email no hace falta para esta lista.',
   tables:['clientes'],
   blocks:[
-    {id:'l1b1', text:"SELECT Nombre, Ciudad", correct:true},
-    {id:'l1b2', text:"SELECT *", correct:false, why:"SELECT * trae TODAS las columnas de la tabla, incluso el email que nadie pidió. Además, si la tabla cambia (agregan columnas), tu reporte cambia sin avisarte. Siempre nombra las columnas explícitamente."},
-    {id:'l1b3', text:"FROM Clientes", correct:true},
-    {id:'l1b4', text:"FROM Pedidos", correct:false, why:"Pedidos no tiene ni el nombre ni la ciudad del cliente — esa información vive en la tabla Clientes."},
+    {id:'B1b1', text:"SELECT Nombre, Ciudad", correct:true},
+    {id:'B1b2', text:"SELECT *", correct:false, why:"SELECT * trae TODAS las columnas de la tabla, incluso el email que nadie pidió. Además, si la tabla cambia (agregan columnas), tu reporte cambia sin avisarte. Siempre nombra las columnas explícitamente."},
+    {id:'B1b3', text:"FROM Clientes", correct:true},
+    {id:'B1b4', text:"FROM Pedidos", correct:false, why:"Pedidos no tiene ni el nombre ni la ciudad del cliente — esa información vive en la tabla Clientes."},
   ],
-  solution:['l1b1','l1b3'],
+  solution:['B1b1','B1b3'],
   result:{columns:['Nombre','Ciudad'], rows:[
     ['Ana Torres','Bogotá'],['Luis Gómez','Medellín'],['Carla Ruiz','Cali'],
     ['Pedro Sánchez','Bogotá'],['Marta Díaz','Barranquilla'],['Jorge Pérez','Medellín'],
   ]},
-  explanation:"Usaste <code>SELECT Nombre, Ciudad</code> para traer solo las columnas que marketing necesita. En SQL Server, el orden en que ESCRIBES la consulta es SELECT → FROM, pero el orden en que el MOTOR la EJECUTA es distinto: primero resuelve FROM (de dónde vienen los datos) y al final aplica el SELECT (qué columnas mostrar).",
-  bestPractice:"🏅 Buena práctica: nunca uses SELECT * en producción. Cada columna extra que traes cuesta memoria y ancho de banda, y hace que tu consulta se rompa si alguien agrega una columna nueva a la tabla. Pide solo lo que vas a usar.",
+  explanation:"Usaste <code>SELECT Nombre, Ciudad</code> para traer solo las columnas que marketing necesita. En SQL Server, el orden en que ESCRIBES la consulta es SELECT → FROM, pero el orden en que el MOTOR la EJECUTA es distinto: primero resuelve FROM y al final aplica el SELECT.",
+  bestPractice:"🏅 Buena práctica: nunca uses SELECT * en producción. Cada columna extra cuesta memoria y ancho de banda, y rompe tu reporte si la tabla cambia. Pide solo lo que vas a usar.",
   hints:["¿Qué tabla contiene el nombre y la ciudad de un cliente? Empieza por ahí.","Nombra explícitamente las columnas Nombre y Ciudad; evita traer todo con *."],
 },
 {
-  id:2, emoji:'🎯', title:'Nivel 2 · Filtrando y ordenando',
-  mission:'🎯 El gerente comercial quiere revisar los pedidos que ya se completaron, ordenados desde el total más grande hasta el más pequeño, para felicitar al equipo de ventas por las compras más importantes.',
+  id:'B2', emoji:'🎯', title:'WHERE + ORDER BY',
+  mission:'🎯 El gerente comercial quiere revisar los pedidos que ya se completaron, ordenados desde el total más grande hasta el más pequeño.',
   tables:['pedidos'],
   blocks:[
-    {id:'l2b1', text:"SELECT PedidoID, ClienteID, Total", correct:true},
-    {id:'l2b2', text:"FROM Pedidos", correct:true},
-    {id:'l2b3', text:"WHERE Estado = 'Completado'", correct:true},
-    {id:'l2b4', text:"ORDER BY Total DESC", correct:true},
-    {id:'l2b5', text:"HAVING Estado = 'Completado'", correct:false, why:"HAVING Estado = 'Completado' es ilegal aquí: no hay ningún GROUP BY en esta consulta, y HAVING está pensado para filtrar grupos agregados, no filas individuales."},
-    {id:'l2b6', text:"ORDER BY Total ASC", correct:false, why:"ORDER BY Total ASC ordena de menor a mayor; el gerente pidió ver primero las compras MÁS grandes, así que necesitas DESC."},
-    {id:'l2b7', text:"WHERE Total = 'Completado'", correct:false, why:"La columna Estado es la que indica si un pedido está completado, no Total."},
+    {id:'B2b1', text:"SELECT PedidoID, ClienteID, Total", correct:true},
+    {id:'B2b2', text:"FROM Pedidos", correct:true},
+    {id:'B2b3', text:"WHERE Estado = 'Completado'", correct:true},
+    {id:'B2b4', text:"ORDER BY Total DESC", correct:true},
+    {id:'B2b5', text:"HAVING Estado = 'Completado'", correct:false, why:"HAVING es ilegal aquí: no hay ningún GROUP BY en esta consulta, y HAVING está pensado para filtrar grupos agregados, no filas individuales."},
+    {id:'B2b6', text:"ORDER BY Total ASC", correct:false, why:"ORDER BY Total ASC ordena de menor a mayor; el gerente pidió ver primero las compras MÁS grandes, así que necesitas DESC."},
+    {id:'B2b7', text:"WHERE Total = 'Completado'", correct:false, why:"La columna Estado es la que indica si un pedido está completado, no Total."},
   ],
-  solution:['l2b1','l2b2','l2b3','l2b4'],
+  solution:['B2b1','B2b2','B2b3','B2b4'],
   result:{columns:['PedidoID','ClienteID','Total'], rows:[
     [106,4,310000],[101,1,150000],[107,4,95000],[102,2,89000],[108,6,75000],[104,3,45000],
   ]},
-  explanation:"WHERE Estado = 'Completado' filtra las filas ANTES de que se muestren, y ORDER BY Total DESC las ordena de mayor a menor. El orden lógico de ejecución en SQL Server es: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY. WHERE actúa sobre las filas crudas de la tabla, mucho antes de que existan agregaciones.",
-  bestPractice:"🏅 Buena práctica: usa WHERE para filtrar filas individuales (antes de agrupar). HAVING se reserva para filtrar DESPUÉS de un GROUP BY, sobre funciones agregadas como COUNT, SUM o AVG.",
+  explanation:"WHERE Estado = 'Completado' filtra las filas ANTES de que se muestren, y ORDER BY Total DESC las ordena de mayor a menor. El orden lógico de ejecución en SQL Server es: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY.",
+  bestPractice:"🏅 Buena práctica: usa WHERE para filtrar filas individuales. HAVING se reserva para filtrar DESPUÉS de un GROUP BY, sobre funciones agregadas.",
   hints:["Filtra primero por el estado del pedido con WHERE, no con HAVING (eso es para grupos).","Para ver los totales más grandes primero, ordena de forma descendente (DESC)."],
 },
 {
-  id:3, emoji:'🧹', title:'Nivel 3 · Sin duplicados',
+  id:'B3', emoji:'🧹', title:'DISTINCT y su costo',
   mission:'🗺️ Antes de abrir nuevas sucursales, el gerente pregunta: ¿en qué ciudades tenemos clientes? Necesita la lista sin ciudades repetidas.',
   tables:['clientes'],
   blocks:[
-    {id:'l3b1', text:"SELECT DISTINCT Ciudad", correct:true},
-    {id:'l3b2', text:"FROM Clientes", correct:true},
-    {id:'l3b3', text:"SELECT Ciudad", correct:false, why:"Sin DISTINCT, esta consulta repite 'Bogotá' y 'Medellín' una vez por cada cliente que vive ahí — no responde lo que pidió el gerente (ciudades sin repetir)."},
-    {id:'l3b4', text:"SELECT DISTINCT *", correct:false, why:"Pedir DISTINCT sobre * obliga al motor a comparar TODAS las columnas de cada fila (incluyendo el email, que es único por cliente), así que en la práctica nunca elimina duplicados y es carísimo."},
-    {id:'l3b5', text:"FROM Pedidos", correct:false, why:"La ciudad del cliente vive en la tabla Clientes, no en Pedidos."},
+    {id:'B3b1', text:"SELECT DISTINCT Ciudad", correct:true},
+    {id:'B3b2', text:"FROM Clientes", correct:true},
+    {id:'B3b3', text:"SELECT Ciudad", correct:false, why:"Sin DISTINCT, esta consulta repite 'Bogotá' y 'Medellín' una vez por cada cliente que vive ahí — no responde lo que pidió el gerente."},
+    {id:'B3b4', text:"SELECT DISTINCT *", correct:false, why:"Pedir DISTINCT sobre * obliga al motor a comparar TODAS las columnas de cada fila (incluyendo el email, único por cliente), así que en la práctica nunca elimina duplicados y es carísimo."},
+    {id:'B3b5', text:"FROM Pedidos", correct:false, why:"La ciudad del cliente vive en la tabla Clientes, no en Pedidos."},
   ],
-  solution:['l3b1','l3b2'],
+  solution:['B3b1','B3b2'],
   result:{columns:['Ciudad'], rows:[['Bogotá'],['Medellín'],['Cali'],['Barranquilla']]},
-  explanation:"SELECT DISTINCT Ciudad elimina duplicados y te deja solo las ciudades únicas donde hay clientes. Pero DISTINCT no es gratis: internamente SQL Server debe comparar todas las filas entre sí (usualmente con un sort o una operación hash) para saber cuáles son iguales, lo que cuesta CPU y memoria en tablas grandes.",
-  bestPractice:"🏅 Buena práctica: usa DISTINCT solo sobre las columnas que realmente necesitas únicas, nunca sobre * completo, y solo cuando no puedas resolver el problema con GROUP BY o una clave ya única.",
+  explanation:"SELECT DISTINCT Ciudad elimina duplicados. Pero DISTINCT no es gratis: internamente SQL Server debe comparar todas las filas entre sí para saber cuáles son iguales, lo que cuesta CPU y memoria en tablas grandes.",
+  bestPractice:"🏅 Buena práctica: usa DISTINCT solo sobre las columnas que realmente necesitas únicas, nunca sobre * completo.",
   hints:["Sin DISTINCT vas a ver ciudades repetidas, una por cada cliente.","DISTINCT sobre * es una trampa clásica: compara columnas de más y no logra el objetivo."],
 },
 {
-  id:4, emoji:'📊', title:'Nivel 4 · Agrupando datos', snake:true,
+  id:'B4', emoji:'🏅', title:'TOP básico',
+  mission:'🏅 El gerente de ventas quiere ver los 3 pedidos de mayor valor de todo el negocio, sin importar el cliente.',
+  tables:['pedidos'],
+  blocks:[
+    {id:'B4b1', text:"SELECT TOP 3 PedidoID, Total", correct:true},
+    {id:'B4b2', text:"FROM Pedidos", correct:true},
+    {id:'B4b3', text:"ORDER BY Total DESC", correct:true},
+    {id:'B4b4', text:"SELECT PedidoID, Total LIMIT 3", correct:false, why:"LIMIT no existe en T-SQL (el dialecto de SQL Server). El equivalente correcto es TOP, y va justo después de SELECT."},
+    {id:'B4b5', text:"ORDER BY Total ASC", correct:false, why:"ASC ordena de menor a mayor: te daría el TOP 3 de los pedidos más PEQUEÑOS, lo opuesto a lo pedido."},
+    {id:'B4b6', text:"SELECT TOP 3 PERCENT PedidoID, Total", correct:false, why:"TOP 3 PERCENT no trae 3 filas: trae el 3% de las filas totales. Con 8 pedidos, eso se redondea a 1 fila, no a 3."},
+  ],
+  solution:['B4b1','B4b2','B4b3'],
+  result:{columns:['PedidoID','Total'], rows:[[106,310000],[103,230000],[101,150000]]},
+  explanation:"TOP 3 le dice a SQL Server 'dame solo las primeras 3 filas del resultado YA ordenado'. Por eso siempre debe acompañarse de un ORDER BY que defina qué significa 'primero'.",
+  bestPractice:"🏅 Buena práctica: en SQL Server el límite de filas se escribe con TOP (n), no con LIMIT (eso es de MySQL/PostgreSQL).",
+  hints:["SQL Server no usa LIMIT; usa TOP (n) justo después de SELECT.","TOP necesita un ORDER BY que indique qué es 'lo más alto'."],
+},
+{
+  id:'B5', emoji:'🧾', title:'WHERE con IN',
+  mission:'🧾 El equipo de seguimiento quiere ver los pedidos que están Pendientes o Cancelados, para hacerles seguimiento.',
+  tables:['pedidos'],
+  blocks:[
+    {id:'B5b1', text:"SELECT PedidoID, ClienteID, Estado", correct:true},
+    {id:'B5b2', text:"FROM Pedidos", correct:true},
+    {id:'B5b3', text:"WHERE Estado IN ('Pendiente', 'Cancelado')", correct:true},
+    {id:'B5b4', text:"WHERE Estado = 'Pendiente' AND Estado = 'Cancelado'", correct:false, why:"Ningún pedido puede tener DOS estados al mismo tiempo, así que esta condición nunca es verdadera: el resultado siempre estará vacío."},
+    {id:'B5b5', text:"WHERE Estado = 'Pendiente' OR 'Cancelado'", correct:false, why:"Esa sintaxis está incompleta: 'Cancelado' suelto no es una comparación válida. Debes repetir la columna: Estado = 'Cancelado', o usar IN para no repetirla."},
+  ],
+  solution:['B5b1','B5b2','B5b3'],
+  result:{columns:['PedidoID','ClienteID','Estado'], rows:[[103,1,'Pendiente'],[105,2,'Cancelado']]},
+  explanation:"WHERE Estado IN ('Pendiente', 'Cancelado') es una forma corta y legible de escribir 'Estado = X OR Estado = Y'. Compara la columna contra una lista de valores posibles.",
+  bestPractice:"🏅 Buena práctica: usa IN cuando compares una misma columna contra varios valores posibles; es más legible que encadenar varios OR.",
+  hints:["Piensa en IN como una lista corta de valores permitidos para una misma columna.","AND exige que las DOS condiciones sean ciertas a la vez; un pedido no puede estar Pendiente Y Cancelado al mismo tiempo."],
+},
+{
+  id:'B6', emoji:'📏', title:'WHERE con BETWEEN',
+  mission:'📏 Contabilidad quiere revisar los pedidos con un total entre $80.000 y $200.000 (ambos incluidos), para una auditoría de rango medio.',
+  tables:['pedidos'],
+  blocks:[
+    {id:'B6b1', text:"SELECT PedidoID, Total", correct:true},
+    {id:'B6b2', text:"FROM Pedidos", correct:true},
+    {id:'B6b3', text:"WHERE Total BETWEEN 80000 AND 200000", correct:true},
+    {id:'B6b4', text:"WHERE Total BETWEEN 200000 AND 80000", correct:false, why:"BETWEEN espera el valor MENOR primero y el MAYOR después. Escrito al revés, SQL Server no invierte el rango: simplemente no encuentra filas."},
+    {id:'B6b5', text:"WHERE Total > 80000 AND Total > 200000", correct:false, why:"Eso solo exige que Total sea mayor que 200000 (la condición más estricta domina), dejando fuera todo el rango 80.000-200.000 que pidió contabilidad."},
+  ],
+  solution:['B6b1','B6b2','B6b3'],
+  result:{columns:['PedidoID','Total'], rows:[[101,150000],[102,89000],[105,120000],[107,95000]]},
+  explanation:"BETWEEN X AND Y incluye ambos extremos y equivale a 'columna >= X AND columna <= Y'. Es más legible que escribir las dos comparaciones por separado.",
+  bestPractice:"🏅 Buena práctica: con BETWEEN siempre escribe primero el límite inferior y luego el superior; al revés no da error, simplemente no devuelve filas.",
+  hints:["BETWEEN necesita el valor más chico primero y el más grande después.","Piensa qué pedidos caen realmente en el rango 80.000 a 200.000 antes de armar la condición."],
+},
+{
+  id:'B7', emoji:'🔀', title:'ORDER BY con varias columnas',
+  mission:'🔀 Ventas quiere la lista de pedidos ordenada primero por cliente y luego por fecha, para revisar el historial de cada cliente en orden cronológico.',
+  tables:['pedidos'],
+  blocks:[
+    {id:'B7b1', text:"SELECT ClienteID, Fecha, Total", correct:true},
+    {id:'B7b2', text:"FROM Pedidos", correct:true},
+    {id:'B7b3', text:"ORDER BY ClienteID, Fecha", correct:true},
+    {id:'B7b4', text:"ORDER BY Fecha, ClienteID", correct:false, why:"Esa prioridad ordena primero por fecha global y luego por cliente, así que el historial de cada cliente queda mezclado con el de otros — no es lo que pidió ventas."},
+    {id:'B7b5', text:"ORDER BY ClienteID Total", correct:false, why:"Falta la coma entre las columnas: ORDER BY ClienteID, Total. Sin ella, SQL Server no reconoce dos columnas de orden distintas y lanza un error de sintaxis."},
+  ],
+  solution:['B7b1','B7b2','B7b3'],
+  result:{columns:['ClienteID','Fecha','Total'], rows:[
+    [1,'2024-01-10',150000],[1,'2024-02-01',230000],[2,'2024-01-12',89000],[2,'2024-03-01',120000],
+    [3,'2024-02-05',45000],[4,'2024-03-15',310000],[4,'2024-03-20',95000],[6,'2024-04-01',75000],
+  ]},
+  explanation:"ORDER BY ClienteID, Fecha ordena primero por la primera columna (ClienteID) y, dentro de cada cliente, por la segunda (Fecha). El orden de las columnas en ORDER BY define la PRIORIDAD del ordenamiento.",
+  bestPractice:"🏅 Buena práctica: cuando necesites ordenar por varios criterios, piensa cuál es el criterio principal — ese va primero en el ORDER BY.",
+  hints:["El primer criterio de ORDER BY manda: decide si quieres agrupar visualmente por cliente o por fecha primero.","No olvides separar cada columna del ORDER BY con una coma."],
+},
+];
+
+const INTERMEDIO = [
+{
+  id:'I1', emoji:'📊', title:'GROUP BY + COUNT',
   mission:'📊 El equipo de fidelización quiere saber cuántos pedidos ha hecho cada cliente, para identificar a los más frecuentes y premiarlos.',
   tables:['pedidos'],
   blocks:[
-    {id:'l4b1', text:"SELECT ClienteID, COUNT(*) AS TotalPedidos", correct:true},
-    {id:'l4b2', text:"FROM Pedidos", correct:true},
-    {id:'l4b3', text:"GROUP BY ClienteID", correct:true},
-    {id:'l4b4', text:"WHERE COUNT(*) > 1", correct:false, why:"WHERE se ejecuta ANTES de que existan los grupos y sus agregados — en ese momento COUNT(*) todavía no existe. SQL Server rechaza esta consulta con un error."},
-    {id:'l4b5', text:"HAVING ClienteID = 1", correct:false, why:"Esto limitaría el resultado a un solo cliente; el gerente quiere ver el conteo de TODOS los clientes, no filtrar por uno en particular."},
-    {id:'l4b6', text:"GROUP BY COUNT(*)", correct:false, why:"No puedes agrupar por el resultado de COUNT(*): debes agrupar por la columna que define los grupos (ClienteID) y luego contar dentro de cada grupo."},
+    {id:'I1b1', text:"SELECT ClienteID, COUNT(*) AS TotalPedidos", correct:true},
+    {id:'I1b2', text:"FROM Pedidos", correct:true},
+    {id:'I1b3', text:"GROUP BY ClienteID", correct:true},
+    {id:'I1b4', text:"WHERE COUNT(*) > 1", correct:false, why:"WHERE se ejecuta ANTES de que existan los grupos y sus agregados — en ese momento COUNT(*) todavía no existe. SQL Server rechaza esta consulta con un error."},
+    {id:'I1b5', text:"HAVING ClienteID = 1", correct:false, why:"Esto limitaría el resultado a un solo cliente; el gerente quiere ver el conteo de TODOS los clientes."},
+    {id:'I1b6', text:"GROUP BY COUNT(*)", correct:false, why:"No puedes agrupar por el resultado de COUNT(*): debes agrupar por la columna que define los grupos (ClienteID)."},
   ],
-  solution:['l4b1','l4b2','l4b3'],
+  solution:['I1b1','I1b2','I1b3'],
   result:{columns:['ClienteID','TotalPedidos'], rows:[[1,2],[2,2],[3,1],[4,2],[6,1]]},
-  explanation:"GROUP BY ClienteID agrupa todos los pedidos de un mismo cliente en una sola fila, y COUNT(*) cuenta cuántas filas cayeron en cada grupo. El alias AS TotalPedidos le da un nombre legible a esa columna calculada.",
-  bestPractice:"🏅 Buena práctica: siempre pon alias a las columnas calculadas (COUNT, SUM, AVG...) para que el resultado sea legible y para poder referenciarlas después en ORDER BY.",
-  hints:["Para 'cuántos pedidos por cliente', necesitas agrupar por ClienteID y contar filas dentro de cada grupo.","Los filtros sobre funciones como COUNT(*) van en HAVING, nunca en WHERE — aunque aquí ni siquiera necesitas filtrar grupos."],
+  explanation:"GROUP BY ClienteID agrupa todos los pedidos de un mismo cliente en una sola fila, y COUNT(*) cuenta cuántas filas cayeron en cada grupo.",
+  bestPractice:"🏅 Buena práctica: siempre pon alias a las columnas calculadas (COUNT, SUM, AVG...) para que el resultado sea legible.",
+  hints:["Para 'cuántos pedidos por cliente', necesitas agrupar por ClienteID y contar filas dentro de cada grupo.","Los filtros sobre COUNT(*) van en HAVING, nunca en WHERE — aunque aquí ni siquiera necesitas filtrar grupos."],
 },
 {
-  id:5, emoji:'🔗', title:'Nivel 5 · Uniendo tablas',
+  id:'I2', emoji:'🔗', title:'INNER JOIN',
   mission:'🔗 Contabilidad necesita un reporte que junte el nombre de cada cliente con el ID y el total de cada pedido que realizó — nada de mezclar clientes con pedidos que no son suyos.',
   tables:['clientes','pedidos'],
   blocks:[
-    {id:'l5b1', text:"SELECT c.Nombre, p.PedidoID, p.Total", correct:true},
-    {id:'l5b2', text:"FROM Clientes AS c", correct:true},
-    {id:'l5b3', text:"INNER JOIN Pedidos AS p ON c.ClienteID = p.ClienteID", correct:true},
-    {id:'l5b4', text:"CROSS JOIN Pedidos AS p", correct:false, why:"CROSS JOIN no tiene condición de unión: combina CADA fila de Clientes con CADA fila de Pedidos (6 x 8 = 48 filas sin sentido de negocio), mezclando clientes con pedidos que no son suyos."},
-    {id:'l5b5', text:"INNER JOIN Pedidos AS p ON c.ClienteID = p.PedidoID", correct:false, why:"ON c.ClienteID = p.PedidoID compara dos columnas que no representan la misma llave: ClienteID identifica clientes y PedidoID identifica pedidos. El resultado queda vacío o incorrecto."},
+    {id:'I2b1', text:"SELECT c.Nombre, p.PedidoID, p.Total", correct:true},
+    {id:'I2b2', text:"FROM Clientes AS c", correct:true},
+    {id:'I2b3', text:"INNER JOIN Pedidos AS p ON c.ClienteID = p.ClienteID", correct:true},
+    {id:'I2b4', text:"CROSS JOIN Pedidos AS p", correct:false, why:"CROSS JOIN no tiene condición de unión: combina CADA fila de Clientes con CADA fila de Pedidos (6 x 8 = 48 filas), mezclando clientes con pedidos que no son suyos."},
+    {id:'I2b5', text:"INNER JOIN Pedidos AS p ON c.ClienteID = p.PedidoID", correct:false, why:"ON c.ClienteID = p.PedidoID compara dos columnas que no representan la misma llave: ClienteID identifica clientes y PedidoID identifica pedidos."},
   ],
-  solution:['l5b1','l5b2','l5b3'],
+  solution:['I2b1','I2b2','I2b3'],
   result:{columns:['Nombre','PedidoID','Total'], rows:[
     ['Ana Torres',101,150000],['Luis Gómez',102,89000],['Ana Torres',103,230000],['Carla Ruiz',104,45000],
     ['Luis Gómez',105,120000],['Pedro Sánchez',106,310000],['Pedro Sánchez',107,95000],['Jorge Pérez',108,75000],
   ]},
-  explanation:"INNER JOIN Pedidos AS p ON c.ClienteID = p.ClienteID conecta cada cliente únicamente con SUS pedidos, comparando la llave real que los relaciona (ClienteID en ambas tablas).",
-  bestPractice:"🏅 Buena práctica: usa siempre alias cortos (c, p) para tablas en JOINs, y verifica que la condición ON compare la llave foránea con la llave primaria correcta — no dos columnas cualquiera.",
-  hints:["Un INNER JOIN necesita una condición ON que compare la MISMA llave en ambas tablas (ClienteID con ClienteID).","CROSS JOIN no filtra ninguna relación: combina todo con todo. No es lo que pide la misión."],
+  explanation:"INNER JOIN Pedidos AS p ON c.ClienteID = p.ClienteID conecta cada cliente únicamente con SUS pedidos, comparando la llave real que los relaciona.",
+  bestPractice:"🏅 Buena práctica: usa siempre alias cortos (c, p) para tablas en JOINs, y verifica que la condición ON compare la llave foránea con la llave primaria correcta.",
+  hints:["Un INNER JOIN necesita una condición ON que compare la MISMA llave en ambas tablas (ClienteID con ClienteID).","CROSS JOIN no filtra ninguna relación: combina todo con todo."],
 },
 {
-  id:6, emoji:'👻', title:'Nivel 6 · Cazando fantasmas (Anti-JOIN)', snake:true,
-  mission:'👻 El gerente necesita saber qué clientes NUNCA han comprado, para enviarles una promoción de bienvenida. ¿Puedes encontrar a los "clientes fantasma"?',
+  id:'I3', emoji:'👻', title:'Anti-JOIN (LEFT JOIN + IS NULL)',
+  mission:'👻 El gerente necesita saber qué clientes NUNCA han comprado, para enviarles una promoción de bienvenida.',
   tables:['clientes','pedidos'],
   blocks:[
-    {id:'l6b1', text:"SELECT c.Nombre", correct:true},
-    {id:'l6b2', text:"FROM Clientes AS c", correct:true},
-    {id:'l6b3', text:"LEFT JOIN Pedidos AS p ON c.ClienteID = p.ClienteID", correct:true},
-    {id:'l6b4', text:"WHERE p.PedidoID IS NULL", correct:true},
-    {id:'l6b5', text:"INNER JOIN Pedidos AS p ON c.ClienteID = p.ClienteID", correct:false, why:"INNER JOIN solo conserva las filas que SÍ tienen coincidencia en ambas tablas — es lo opuesto a lo que necesitas para encontrar clientes SIN pedidos."},
-    {id:'l6b6', text:"WHERE p.PedidoID IS NOT NULL", correct:false, why:"Eso te daría los clientes que SÍ tienen pedidos, justo lo contrario de lo que pidió el gerente."},
-    {id:'l6b7', text:"WHERE p.PedidoID = NULL", correct:false, why:"En SQL ninguna comparación con = NULL funciona (ni siquiera NULL = NULL es verdadero). Debes usar el operador especial IS NULL."},
+    {id:'I3b1', text:"SELECT c.Nombre", correct:true},
+    {id:'I3b2', text:"FROM Clientes AS c", correct:true},
+    {id:'I3b3', text:"LEFT JOIN Pedidos AS p ON c.ClienteID = p.ClienteID", correct:true},
+    {id:'I3b4', text:"WHERE p.PedidoID IS NULL", correct:true},
+    {id:'I3b5', text:"INNER JOIN Pedidos AS p ON c.ClienteID = p.ClienteID", correct:false, why:"INNER JOIN solo conserva las filas que SÍ tienen coincidencia — es lo opuesto a lo que necesitas para encontrar clientes SIN pedidos."},
+    {id:'I3b6', text:"WHERE p.PedidoID IS NOT NULL", correct:false, why:"Eso te daría los clientes que SÍ tienen pedidos, justo lo contrario de lo pedido."},
+    {id:'I3b7', text:"WHERE p.PedidoID = NULL", correct:false, why:"En SQL ninguna comparación con = NULL funciona. Debes usar el operador especial IS NULL."},
   ],
-  solution:['l6b1','l6b2','l6b3','l6b4'],
+  solution:['I3b1','I3b2','I3b3','I3b4'],
   result:{columns:['Nombre'], rows:[['Marta Díaz']]},
-  explanation:"LEFT JOIN conserva TODOS los clientes, tengan o no pedidos; cuando un cliente no tiene ningún pedido relacionado, las columnas de Pedidos quedan en NULL. Filtrando WHERE p.PedidoID IS NULL te quedas solo con los clientes 'huérfanos' — los que nunca compraron. A este patrón se le llama anti-join.",
-  bestPractice:"🏅 Buena práctica: para encontrar registros de A que no tienen relación en B, usa LEFT JOIN + WHERE B.columna IS NULL. Nunca compares con = NULL: en SQL, NULL representa 'desconocido', así que cualquier comparación con = o <> contra NULL da como resultado UNKNOWN, nunca TRUE.",
+  explanation:"LEFT JOIN conserva TODOS los clientes, tengan o no pedidos; cuando no hay pedido relacionado, las columnas de Pedidos quedan en NULL. Filtrar WHERE p.PedidoID IS NULL aísla a los clientes 'huérfanos'. Este patrón se llama anti-join.",
+  bestPractice:"🏅 Buena práctica: para encontrar registros de A sin relación en B, usa LEFT JOIN + WHERE B.columna IS NULL. Nunca compares con = NULL.",
   hints:["Para encontrar clientes SIN pedidos necesitas conservar todos los clientes aunque no tengan match: ¿INNER o LEFT JOIN?","Un valor NULL nunca se compara con '='. Existe un operador especial para preguntar '¿es nulo?'."],
 },
 {
-  id:7, emoji:'🏆', title:'Nivel 7 · TOP y subconsultas',
-  mission:'🏆 El director quiere ver el TOP 3 de pedidos más grandes de la historia, junto con el nombre del cliente que los hizo.',
-  tables:['pedidos','clientes'],
-  blocks:[
-    {id:'l7b1', text:"SELECT TOP 3 p.PedidoID, p.Total, (SELECT Nombre FROM Clientes AS c WHERE c.ClienteID = p.ClienteID) AS Cliente", correct:true},
-    {id:'l7b2', text:"FROM Pedidos AS p", correct:true},
-    {id:'l7b3', text:"ORDER BY p.Total DESC", correct:true},
-    {id:'l7b4', text:"SELECT p.PedidoID, p.Total LIMIT 3", correct:false, why:"LIMIT no existe en T-SQL (el dialecto de SQL Server). Si la usas, el motor devuelve un error de sintaxis. El equivalente correcto es TOP."},
-    {id:'l7b5', text:"ORDER BY p.Total ASC", correct:false, why:"ORDER BY ... ASC ordenaría de menor a mayor, mostrando el TOP 3 de los pedidos MÁS PEQUEÑOS — justo lo contrario de lo pedido."},
-    {id:'l7b6', text:"SELECT TOP 3 PERCENT p.PedidoID, p.Total", correct:false, why:"TOP 3 PERCENT no trae 3 filas: trae el 3% de las filas totales. Con solo 8 pedidos, 3% se redondea a 1 fila — no son los '3 pedidos' que pidió el director."},
-  ],
-  solution:['l7b1','l7b2','l7b3'],
-  result:{columns:['PedidoID','Total','Cliente'], rows:[
-    [106,310000,'Pedro Sánchez'],[103,230000,'Ana Torres'],[101,150000,'Ana Torres'],
-  ]},
-  explanation:"TOP 3 le dice a SQL Server 'dame solo las primeras 3 filas del resultado YA ordenado'; por eso siempre debe acompañarse de un ORDER BY que defina qué significa 'primero'. La subconsulta trae el nombre del cliente dueño de cada pedido, ejecutándose por cada fila de Pedidos.",
-  bestPractice:"🏅 Buena práctica: en SQL Server el límite de filas se escribe con TOP (n), no con LIMIT (eso es de MySQL/PostgreSQL). Y recuerda: TOP sin ORDER BY es ambiguo — el motor puede devolver 'los primeros 3 que encuentre', no los 3 más grandes.",
-  hints:["SQL Server no usa LIMIT; usa TOP (n) justo después de SELECT.","TOP necesita un ORDER BY que indique qué es 'lo más alto': aquí, el Total de mayor a menor."],
-},
-{
-  id:8, emoji:'👑', title:'Nivel 8 · BOSS FINAL', snake:true, boss:true,
-  mission:'👑 MISIÓN FINAL: el director quiere el TOP 3 de clientes con mayor gasto total, pero solo contando pedidos Completados, y solo si ese cliente gastó más de $100.000 en total.',
+  id:'I4', emoji:'💰', title:'GROUP BY + SUM',
+  mission:'💰 Finanzas quiere el total gastado por cada cliente, contando solo los pedidos Completados.',
   tables:['pedidos'],
   blocks:[
-    {id:'l8b1', text:"SELECT TOP 3 ClienteID, SUM(Total) AS GastoTotal", correct:true},
-    {id:'l8b2', text:"FROM Pedidos", correct:true},
-    {id:'l8b3', text:"WHERE Estado = 'Completado'", correct:true},
-    {id:'l8b4', text:"GROUP BY ClienteID", correct:true},
-    {id:'l8b5', text:"HAVING SUM(Total) > 100000", correct:true},
-    {id:'l8b6', text:"ORDER BY GastoTotal DESC", correct:true},
-    {id:'l8b7', text:"HAVING Estado = 'Completado'", correct:false, why:"Estado no es una columna agregada ni forma parte del GROUP BY, así que filtrarla pertenece a WHERE. Usar HAVING aquí haría el filtro sobre datos ya agrupados, perdiendo precisión."},
-    {id:'l8b8', text:"WHERE SUM(Total) > 100000", correct:false, why:"SUM(Total) es una función agregada; en el momento en que WHERE se ejecuta, los grupos todavía no existen. SQL Server rechaza esta consulta con error."},
-    {id:'l8b9', text:"ORDER BY Total DESC", correct:false, why:"Después de GROUP BY, la columna Total 'suelta' ya no existe como tal en el resultado — solo existe SUM(Total), aliasado como GastoTotal. Debes ordenar por el alias o por la expresión agregada."},
+    {id:'I4b1', text:"SELECT ClienteID, SUM(Total) AS TotalGastado", correct:true},
+    {id:'I4b2', text:"FROM Pedidos", correct:true},
+    {id:'I4b3', text:"WHERE Estado = 'Completado'", correct:true},
+    {id:'I4b4', text:"GROUP BY ClienteID", correct:true},
+    {id:'I4b5', text:"HAVING Estado = 'Completado'", correct:false, why:"Estado no está agregado ni forma parte del GROUP BY: filtrar filas individuales por Estado pertenece a WHERE, no a HAVING."},
+    {id:'I4b6', text:"WHERE SUM(Total) > 0", correct:false, why:"SUM(Total) es una función agregada; en el momento en que WHERE se ejecuta, los grupos todavía no existen. SQL Server rechaza esto con error."},
+    {id:'I4b7', text:"GROUP BY SUM(Total)", correct:false, why:"No se puede agrupar por el resultado de una suma: debes agrupar por la columna que identifica al cliente."},
   ],
-  solution:['l8b1','l8b2','l8b3','l8b4','l8b5','l8b6'],
-  result:{columns:['ClienteID','GastoTotal'], rows:[[4,405000],[1,150000]]},
-  explanation:"Orden lógico completo: 1) FROM Pedidos lee la tabla. 2) WHERE Estado = 'Completado' descarta pedidos pendientes o cancelados ANTES de agrupar. 3) GROUP BY ClienteID agrupa lo que sobrevivió al WHERE. 4) HAVING SUM(Total) > 100000 descarta grupos completos cuyo gasto no supera el umbral (esto solo puede pasar DESPUÉS de calcular la suma por grupo). 5) SELECT da forma y alias a la fila final. 6) ORDER BY GastoTotal DESC ordena usando el alias ya calculado. 7) TOP 3 se queda con los primeros de ese orden. Nota: aunque pediste TOP 3, solo 2 clientes calificaron — HAVING ya los había descartado antes de llegar ahí.",
-  bestPractice:"🏅 Buena práctica final: memoriza el orden lógico FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY. WHERE filtra FILAS crudas (antes de agrupar); HAVING filtra GRUPOS ya agregados. Ordenar por el alias del SELECT es válido porque ORDER BY es de las últimas cláusulas en ejecutarse — para entonces el alias ya existe.",
-  hints:["Piensa en el orden lógico completo: primero descarta filas individuales (Estado), luego agrupa, luego descarta grupos completos por su suma.","Los filtros sobre SUM(), COUNT(), AVG() siempre van en HAVING, nunca en WHERE. Y para ordenar, usa el alias que tú mismo definiste en el SELECT."],
+  solution:['I4b1','I4b2','I4b3','I4b4'],
+  result:{columns:['ClienteID','TotalGastado'], rows:[[1,150000],[2,89000],[3,45000],[4,405000],[6,75000]]},
+  explanation:"WHERE Estado = 'Completado' descarta pedidos no completados ANTES de agrupar. Luego GROUP BY ClienteID junta los pedidos de cada cliente, y SUM(Total) suma su gasto.",
+  bestPractice:"🏅 Buena práctica: filtra filas individuales con WHERE antes de agrupar; es más eficiente que agrupar todo y filtrar después.",
+  hints:["Antes de sumar, descarta los pedidos que no sean Completados — eso es un filtro de filas, no de grupos.","Agrupa por la columna que identifica al cliente para obtener un total por cada uno."],
+},
+{
+  id:'I5', emoji:'⚖️', title:'HAVING con AVG',
+  mission:'⚖️ El gerente de compras quiere saber qué categorías de producto tienen un precio PROMEDIO superior a $300.000.',
+  tables:['productos'],
+  blocks:[
+    {id:'I5b1', text:"SELECT Categoria, AVG(Precio) AS PrecioPromedio", correct:true},
+    {id:'I5b2', text:"FROM Productos", correct:true},
+    {id:'I5b3', text:"GROUP BY Categoria", correct:true},
+    {id:'I5b4', text:"HAVING AVG(Precio) > 300000", correct:true},
+    {id:'I5b5', text:"WHERE AVG(Precio) > 300000", correct:false, why:"AVG(Precio) es una función agregada, calculada DESPUÉS de agrupar. WHERE se ejecuta antes de que existan los grupos, así que SQL Server la rechaza."},
+    {id:'I5b6', text:"HAVING Precio > 300000", correct:false, why:"Precio es una columna de fila individual, no agregada. Después de GROUP BY solo puedes filtrar por columnas agrupadas o por funciones agregadas como AVG(Precio)."},
+    {id:'I5b7', text:"GROUP BY Precio", correct:false, why:"Agrupar por Precio crearía un grupo distinto para cada precio individual — no obtienes un promedio por categoría, que es lo que pidió compras."},
+  ],
+  solution:['I5b1','I5b2','I5b3','I5b4'],
+  result:{columns:['Categoria','PrecioPromedio'], rows:[['Oficina',308333.33]]},
+  explanation:"GROUP BY Categoria agrupa los productos por categoría, AVG(Precio) calcula el promedio de cada grupo, y HAVING AVG(Precio) > 300000 descarta los grupos completos cuyo promedio no supera el umbral (Tecnología queda fuera con ≈288.333).",
+  bestPractice:"🏅 Buena práctica: cualquier condición que dependa de una función agregada (AVG, SUM, COUNT...) va en HAVING, nunca en WHERE.",
+  hints:["El promedio de una categoría solo existe DESPUÉS de agrupar — ¿en qué cláusula filtras eso?","Agrupa por Categoria, no por Precio: quieres un promedio por grupo de productos, no por cada precio suelto."],
+},
+{
+  id:'I6', emoji:'📐', title:'MIN y MAX por grupo',
+  mission:'📐 El gerente de compras quiere saber cuál es el producto más barato y el más caro dentro de cada categoría.',
+  tables:['productos'],
+  blocks:[
+    {id:'I6b1', text:"SELECT Categoria, MIN(Precio) AS PrecioMinimo, MAX(Precio) AS PrecioMaximo", correct:true},
+    {id:'I6b2', text:"FROM Productos", correct:true},
+    {id:'I6b3', text:"GROUP BY Categoria", correct:true},
+    {id:'I6b4', text:"SELECT Categoria, MIN(Precio), MAX(Precio) FROM Productos", correct:false, why:"Mezclar una columna sin agregar (Categoria) con funciones agregadas (MIN, MAX) sin un GROUP BY es un error en SQL Server: el motor no sabe a qué grupo pertenece cada Categoria mostrada."},
+    {id:'I6b5', text:"ORDER BY Categoria", correct:false, why:"ORDER BY solo ordena filas, no las agrupa. Para obtener un mínimo y máximo POR categoría necesitas GROUP BY, no ORDER BY."},
+  ],
+  solution:['I6b1','I6b2','I6b3'],
+  result:{columns:['Categoria','PrecioMinimo','PrecioMaximo'], rows:[['Oficina',95000,450000],['Tecnología',65000,620000]]},
+  explanation:"GROUP BY Categoria crea un grupo por cada categoría, y dentro de cada grupo MIN(Precio) y MAX(Precio) encuentran el precio más bajo y más alto.",
+  bestPractice:"🏅 Buena práctica: cuando mezclas columnas normales con funciones agregadas en el SELECT, esa columna normal debe estar en el GROUP BY.",
+  hints:["Necesitas un grupo por cada categoría antes de poder calcular el mínimo y el máximo de cada una.","GROUP BY agrupa filas; ORDER BY solo las ordena — no son intercambiables."],
+},
+{
+  id:'I7', emoji:'🧮', title:'LEFT JOIN + COUNT (incluyendo ceros)',
+  mission:'🧮 Marketing quiere el número de pedidos de CADA cliente, incluyendo a los que tienen cero pedidos (a diferencia de un INNER JOIN, que los dejaría fuera).',
+  tables:['clientes','pedidos'],
+  blocks:[
+    {id:'I7b1', text:"SELECT c.Nombre, COUNT(p.PedidoID) AS TotalPedidos", correct:true},
+    {id:'I7b2', text:"FROM Clientes AS c", correct:true},
+    {id:'I7b3', text:"LEFT JOIN Pedidos AS p ON c.ClienteID = p.ClienteID", correct:true},
+    {id:'I7b4', text:"GROUP BY c.Nombre", correct:true},
+    {id:'I7b5', text:"INNER JOIN Pedidos AS p ON c.ClienteID = p.ClienteID", correct:false, why:"INNER JOIN elimina a los clientes sin pedidos (como Marta), justo lo que marketing NO quiere: pidieron ver también a los que tienen cero."},
+    {id:'I7b6', text:"SELECT c.Nombre, COUNT(*) AS TotalPedidos", correct:false, why:"Con LEFT JOIN, un cliente sin pedidos igual genera una fila (con columnas de Pedidos en NULL). COUNT(*) cuenta esa fila igual, dando 1 en vez de 0. COUNT(p.PedidoID) sí ignora los NULL correctamente."},
+  ],
+  solution:['I7b1','I7b2','I7b3','I7b4'],
+  result:{columns:['Nombre','TotalPedidos'], rows:[['Ana Torres',2],['Carla Ruiz',1],['Jorge Pérez',1],['Luis Gómez',2],['Marta Díaz',0],['Pedro Sánchez',2]]},
+  explanation:"LEFT JOIN conserva a todos los clientes. COUNT(p.PedidoID) cuenta solo los PedidoID que NO son NULL, así que un cliente sin pedidos (fila con PedidoID en NULL) cuenta como 0, no como 1.",
+  bestPractice:"🏅 Buena práctica: al contar filas relacionadas después de un LEFT JOIN, usa COUNT(columna_de_la_tabla_derecha) en vez de COUNT(*), para que los NULL se cuenten como cero.",
+  hints:["Para incluir clientes con cero pedidos necesitas conservarlos aunque no tengan match: ¿INNER o LEFT JOIN?","COUNT(*) cuenta filas aunque estén llenas de NULL; COUNT(columna) ignora los NULL de esa columna específica."],
 },
 ];
 
-const SNAKES = {4:2, 6:3, 8:4};
-const STORAGE_KEY = 'sqlAdventureSave_v1';
+const AVANZADO = [
+{
+  id:'A1', emoji:'🕵️', title:'Subconsulta con IN',
+  mission:'🕵️ El gerente quiere el nombre y la ciudad de los clientes que SÍ han completado al menos un pedido — usando una subconsulta, no un JOIN.',
+  tables:['clientes','pedidos'],
+  blocks:[
+    {id:'A1b1', text:"SELECT Nombre, Ciudad", correct:true},
+    {id:'A1b2', text:"FROM Clientes", correct:true},
+    {id:'A1b3', text:"WHERE ClienteID IN (SELECT ClienteID FROM Pedidos WHERE Estado = 'Completado')", correct:true},
+    {id:'A1b4', text:"WHERE ClienteID = (SELECT ClienteID FROM Pedidos WHERE Estado = 'Completado')", correct:false, why:"La subconsulta puede devolver varios ClienteID distintos, y '=' solo acepta comparar contra un único valor. SQL Server lanza el error 'Subquery returned more than 1 value'. Para comparar contra una lista se usa IN."},
+    {id:'A1b5', text:"WHERE ClienteID IN (SELECT PedidoID FROM Pedidos WHERE Estado = 'Completado')", correct:false, why:"Estás comparando ClienteID contra una lista de PedidoID: son identificadores de conceptos distintos (clientes vs. pedidos), así que la comparación no tiene sentido de negocio."},
+  ],
+  solution:['A1b1','A1b2','A1b3'],
+  result:{columns:['Nombre','Ciudad'], rows:[['Ana Torres','Bogotá'],['Luis Gómez','Medellín'],['Carla Ruiz','Cali'],['Pedro Sánchez','Bogotá'],['Jorge Pérez','Medellín']]},
+  explanation:"La subconsulta (SELECT ClienteID FROM Pedidos WHERE Estado = 'Completado') genera una lista de IDs de clientes con al menos un pedido completado. WHERE ClienteID IN (...) filtra Clientes contra esa lista.",
+  bestPractice:"🏅 Buena práctica: usa IN con subconsultas que puedan devolver varias filas, y = solo cuando estés seguro de que la subconsulta devuelve un único valor.",
+  hints:["La subconsulta entre paréntesis genera una LISTA de ClienteID; necesitas un operador que compare contra listas.","'=' espera un solo valor; si la subconsulta puede traer varias filas, '=' fallará."],
+},
+{
+  id:'A2', emoji:'🚫', title:'NOT EXISTS',
+  mission:'🚫 El equipo de retención quiere, usando NOT EXISTS en vez de LEFT JOIN, encontrar los clientes que nunca han comprado.',
+  tables:['clientes','pedidos'],
+  blocks:[
+    {id:'A2b1', text:"SELECT Nombre", correct:true},
+    {id:'A2b2', text:"FROM Clientes AS c", correct:true},
+    {id:'A2b3', text:"WHERE NOT EXISTS (SELECT 1 FROM Pedidos AS p WHERE p.ClienteID = c.ClienteID)", correct:true},
+    {id:'A2b4', text:"WHERE EXISTS (SELECT 1 FROM Pedidos AS p WHERE p.ClienteID = c.ClienteID)", correct:false, why:"Sin el NOT, EXISTS te da los clientes que SÍ tienen al menos un pedido relacionado — exactamente lo contrario de lo que pidió retención."},
+    {id:'A2b5', text:"WHERE NOT EXISTS (SELECT 1 FROM Pedidos AS p WHERE p.PedidoID = c.ClienteID)", correct:false, why:"Compara p.PedidoID contra c.ClienteID: son identificadores de conceptos distintos, así que la subconsulta correlacionada no representa correctamente la relación cliente-pedido."},
+  ],
+  solution:['A2b1','A2b2','A2b3'],
+  result:{columns:['Nombre'], rows:[['Marta Díaz']]},
+  explanation:"NOT EXISTS revisa, para cada cliente, si existe AL MENOS UNA fila en Pedidos con su ClienteID. Si no existe ninguna, la condición es verdadera y el cliente aparece en el resultado. Es otra forma de escribir un anti-join, sin necesidad de LEFT JOIN + IS NULL.",
+  bestPractice:"🏅 Buena práctica: NOT EXISTS suele ser más legible (y a veces más eficiente) que LEFT JOIN + IS NULL para preguntas de tipo 'que no tienen relación'.",
+  hints:["EXISTS revisa si hay AL MENOS una fila relacionada; para 'nunca ha comprado' necesitas la negación.","La subconsulta correlacionada debe comparar la misma llave en ambas tablas: ClienteID con ClienteID."],
+},
+{
+  id:'A3', emoji:'🎨', title:'CASE WHEN',
+  mission:'🎨 Ventas quiere clasificar cada pedido como \'Alto\' (más de 200.000), \'Medio\' (entre 80.000 y 200.000) o \'Bajo\' (menos de 80.000).',
+  tables:['pedidos'],
+  blocks:[
+    {id:'A3b1', text:"SELECT PedidoID, Total, CASE WHEN Total > 200000 THEN 'Alto' WHEN Total >= 80000 THEN 'Medio' ELSE 'Bajo' END AS Categoria", correct:true},
+    {id:'A3b2', text:"FROM Pedidos", correct:true},
+    {id:'A3b3', text:"SELECT PedidoID, Total, CASE WHEN Total > 200000 THEN 'Alto' WHEN Total >= 80000 THEN 'Medio' END AS Categoria", correct:false, why:"Falta el ELSE 'Bajo': sin él, cualquier pedido que no entre en las condiciones anteriores queda con Categoria en NULL en vez de decir 'Bajo'."},
+    {id:'A3b4', text:"SELECT PedidoID, Total, CASE Total WHEN Total > 200000 THEN 'Alto' ELSE 'Bajo' END AS Categoria", correct:false, why:"Esa es la sintaxis de un CASE simple (CASE columna WHEN valor...), que no admite condiciones como > o >=. Para comparar rangos necesitas el CASE buscado: CASE WHEN condición THEN ..."},
+  ],
+  solution:['A3b1','A3b2'],
+  result:{columns:['PedidoID','Total','Categoria'], rows:[
+    [101,150000,'Medio'],[102,89000,'Medio'],[103,230000,'Alto'],[104,45000,'Bajo'],
+    [105,120000,'Medio'],[106,310000,'Alto'],[107,95000,'Medio'],[108,75000,'Bajo'],
+  ]},
+  explanation:"CASE WHEN evalúa las condiciones EN ORDEN: la primera que sea verdadera define el valor. Si ninguna condición aplica, ELSE define un valor por defecto ('Bajo').",
+  bestPractice:"🏅 Buena práctica: siempre incluye un ELSE explícito en tus CASE, para no dejar filas con NULL por accidente.",
+  hints:["CASE WHEN evalúa condiciones de arriba hacia abajo; la primera verdadera gana.","Sin ELSE, los casos que no cumplen ninguna condición quedan en NULL, no en el valor que esperas."],
+},
+{
+  id:'A4', emoji:'📅', title:'Funciones de fecha (MONTH)',
+  mission:'📅 El gerente quiere saber cuántos pedidos se hicieron en cada mes del año, para ver estacionalidad.',
+  tables:['pedidos'],
+  blocks:[
+    {id:'A4b1', text:"SELECT MONTH(Fecha) AS Mes, COUNT(*) AS TotalPedidos", correct:true},
+    {id:'A4b2', text:"FROM Pedidos", correct:true},
+    {id:'A4b3', text:"GROUP BY MONTH(Fecha)", correct:true},
+    {id:'A4b4', text:"SELECT MONTH(Fecha), COUNT(*) FROM Pedidos", correct:false, why:"Mezclar MONTH(Fecha) con COUNT(*) sin un GROUP BY correspondiente es un error: SQL Server no sabe cómo agrupar las filas antes de contar."},
+    {id:'A4b5', text:"GROUP BY Fecha", correct:false, why:"Fecha es una fecha exacta (día completo), así que agrupar por Fecha no junta los pedidos por MES — cada fecha distinta forma su propio grupo de una sola fila."},
+  ],
+  solution:['A4b1','A4b2','A4b3'],
+  result:{columns:['Mes','TotalPedidos'], rows:[[1,2],[2,2],[3,3],[4,1]]},
+  explanation:"MONTH(Fecha) extrae solo el número de mes de cada fecha. Agrupar por esa expresión junta todos los pedidos que caen en el mismo mes, sin importar el día ni el año.",
+  bestPractice:"🏅 Buena práctica: cuando agrupas por una expresión calculada (como MONTH(Fecha)), esa misma expresión debe repetirse en el GROUP BY, no la columna original sola.",
+  hints:["Para agrupar 'por mes' necesitas extraer el mes de la fecha con una función, no usar la fecha completa.","El GROUP BY debe usar la misma expresión que usaste en el SELECT: MONTH(Fecha)."],
+},
+{
+  id:'A5', emoji:'🔡', title:'Funciones de texto (UPPER / LEN)',
+  mission:'🔡 Sistemas quiere una columna con el nombre del cliente en mayúsculas, junto con la cantidad de caracteres que tiene, para validar un campo de longitud máxima.',
+  tables:['clientes'],
+  blocks:[
+    {id:'A5b1', text:"SELECT Nombre, UPPER(Nombre) AS NombreMayus, LEN(Nombre) AS Longitud", correct:true},
+    {id:'A5b2', text:"FROM Clientes", correct:true},
+    {id:'A5b3', text:"SELECT Nombre, UPPER(Nombre) AS NombreMayus, COUNT(Nombre) AS Longitud", correct:false, why:"COUNT(Nombre) cuenta FILAS (siempre da 1 por cada nombre individual), no caracteres. Para contar caracteres de un texto se usa LEN()."},
+    {id:'A5b4', text:"SELECT Nombre, LOWER(Nombre) AS NombreMayus, LEN(Nombre) AS Longitud", correct:false, why:"LOWER convierte a MINÚSCULAS, justo lo contrario de lo que pidió sistemas. La función para mayúsculas es UPPER."},
+  ],
+  solution:['A5b1','A5b2'],
+  result:{columns:['Nombre','NombreMayus','Longitud'], rows:[
+    ['Ana Torres','ANA TORRES',10],['Luis Gómez','LUIS GÓMEZ',10],['Carla Ruiz','CARLA RUIZ',10],
+    ['Pedro Sánchez','PEDRO SÁNCHEZ',13],['Marta Díaz','MARTA DÍAZ',10],['Jorge Pérez','JORGE PÉREZ',11],
+  ]},
+  explanation:"UPPER(Nombre) convierte el texto a mayúsculas, y LEN(Nombre) cuenta cuántos caracteres tiene (incluyendo el espacio entre nombre y apellido).",
+  bestPractice:"🏅 Buena práctica: no confundas funciones de agregación (COUNT, SUM) con funciones de texto (LEN, UPPER, LOWER) — las primeras operan sobre FILAS, las segundas sobre el CONTENIDO de una celda.",
+  hints:["Para 'cantidad de caracteres' necesitas una función que mida longitud de texto, no que cuente filas.","UPPER sube el texto a mayúsculas; LOWER lo baja a minúsculas — son opuestas."],
+},
+{
+  id:'A6', emoji:'➕', title:'UNION sin duplicados',
+  mission:'➕ El director quiere una sola lista, sin duplicados, con los ID de los clientes que O bien viven en Bogotá O bien tienen algún pedido de más de $100.000.',
+  tables:['clientes','pedidos'],
+  blocks:[
+    {id:'A6b1', text:"SELECT ClienteID FROM Clientes WHERE Ciudad = 'Bogotá'", correct:true},
+    {id:'A6b2', text:"UNION", correct:true},
+    {id:'A6b3', text:"SELECT ClienteID FROM Pedidos WHERE Total > 100000", correct:true},
+    {id:'A6b4', text:"UNION ALL", correct:false, why:"UNION ALL conserva los duplicados: como el cliente 1 cumple ambas condiciones, aparecería repetido. El director pidió una lista SIN duplicados, así que se necesita UNION (sin ALL), que elimina las repeticiones."},
+    {id:'A6b5', text:"SELECT ClienteID FROM Clientes WHERE Ciudad = 'Bogotá' OR Total > 100000", correct:false, why:"Total no existe en la tabla Clientes — es una columna de Pedidos. Esta consulta no es válida en una sola tabla; por eso se necesitan dos SELECT combinados con UNION."},
+  ],
+  solution:['A6b1','A6b2','A6b3'],
+  result:{columns:['ClienteID'], rows:[[1],[2],[4]]},
+  explanation:"Cada SELECT por separado consulta una tabla distinta (Clientes y Pedidos). UNION combina ambos resultados en una sola lista y automáticamente elimina los ID que aparecen en los dos (como el cliente 1, que vive en Bogotá Y tiene un pedido grande).",
+  bestPractice:"🏅 Buena práctica: usa UNION cuando quieras combinar resultados de distintas consultas eliminando duplicados; usa UNION ALL solo si de verdad quieres conservar las repeticiones (y es más rápido, porque no compara filas).",
+  hints:["UNION necesita dos consultas SELECT completas, una a cada lado.","Si un mismo ID cumple las dos condiciones, ¿debería aparecer una vez o dos en la lista final?"],
+},
+{
+  id:'A7', emoji:'🧩', title:'ISNULL para reemplazar NULL',
+  mission:'🧩 Nómina quiere el pago total de cada empleado (salario + bono), pero varios empleados aún no tienen bono asignado (NULL) — para esos, el bono debe contar como 0, no dejar el total vacío.',
+  tables:['empleados'],
+  blocks:[
+    {id:'A7b1', text:"SELECT Nombre, Salario, ISNULL(Bono, 0) AS Bono, Salario + ISNULL(Bono, 0) AS PagoTotal", correct:true},
+    {id:'A7b2', text:"FROM Empleados", correct:true},
+    {id:'A7b3', text:"SELECT Nombre, Salario, Bono, Salario + Bono AS PagoTotal", correct:false, why:"En SQL, cualquier operación aritmética con NULL da NULL. Sin ISNULL, el PagoTotal de los empleados sin bono quedaría vacío en vez de mostrar solo el salario."},
+    {id:'A7b4', text:"SELECT Nombre, Salario, COUNT(Bono, 0) AS Bono, Salario + Bono AS PagoTotal", correct:false, why:"COUNT no sirve para reemplazar valores NULL, y además no acepta un segundo argumento así. La función correcta para sustituir NULL por un valor por defecto es ISNULL (o COALESCE)."},
+  ],
+  solution:['A7b1','A7b2'],
+  result:{columns:['Nombre','Salario','Bono','PagoTotal'], rows:[
+    ['Sofía Ramírez',6200000,500000,6700000],['Diego Molina',4100000,0,4100000],['Valentina Cruz',3300000,150000,3450000],
+    ['Andrés Rojas',5800000,0,5800000],['Camila Ortiz',3100000,100000,3200000],['Felipe Vargas',3050000,0,3050000],
+  ]},
+  explanation:"ISNULL(Bono, 0) reemplaza cada valor NULL de Bono por 0, sin tocar los valores que sí existen. Así, la suma Salario + ISNULL(Bono, 0) siempre da un número, nunca NULL.",
+  bestPractice:"🏅 Buena práctica: antes de sumar, restar o comparar una columna que puede tener NULL, envuélvela en ISNULL(columna, valorPorDefecto) o COALESCE(columna, valorPorDefecto).",
+  hints:["Cualquier suma que incluya un NULL da NULL como resultado — necesitas una función que reemplace el NULL antes de sumar.","La función se llama ISNULL(columna, valor_de_reemplazo)."],
+},
+{
+  id:'A8', emoji:'👔', title:'Self-JOIN (empleado y su jefe)',
+  mission:'👔 RRHH quiere una lista de cada empleado junto con el nombre de su jefe directo.',
+  tables:['empleados'],
+  blocks:[
+    {id:'A8b1', text:"SELECT e.Nombre AS Empleado, j.Nombre AS Jefe", correct:true},
+    {id:'A8b2', text:"FROM Empleados AS e", correct:true},
+    {id:'A8b3', text:"INNER JOIN Empleados AS j ON e.JefeID = j.EmpleadoID", correct:true},
+    {id:'A8b4', text:"INNER JOIN Empleados AS j ON e.EmpleadoID = j.EmpleadoID", correct:false, why:"Esa condición uniría a cada empleado consigo mismo (su propio ID contra su propio ID), no con su jefe."},
+    {id:'A8b5', text:"INNER JOIN Empleados AS j ON e.JefeID = j.JefeID", correct:false, why:"Compara el JefeID de un empleado contra el JefeID de otro (es decir, compañeros que comparten jefe), no contra el EmpleadoID del jefe. No obtienes el nombre del jefe con esa condición."},
+  ],
+  solution:['A8b1','A8b2','A8b3'],
+  result:{columns:['Empleado','Jefe'], rows:[
+    ['Diego Molina','Sofía Ramírez'],['Valentina Cruz','Sofía Ramírez'],['Camila Ortiz','Andrés Rojas'],['Felipe Vargas','Andrés Rojas'],
+  ]},
+  explanation:"Un self-join usa la MISMA tabla dos veces, con dos alias distintos (e y j), para relacionar filas de la tabla consigo misma. Aquí, e.JefeID = j.EmpleadoID conecta a cada empleado con la fila que representa a su jefe. Sofía y Andrés no aparecen como 'Empleado' porque su JefeID es NULL (son gerentes, no tienen jefe en esta tabla).",
+  bestPractice:"🏅 Buena práctica: en un self-join, usa alias claros (como e = empleado, j = jefe) para que la consulta sea legible; sin alias, SQL Server no distinguiría las dos copias de la tabla.",
+  hints:["Necesitas la MISMA tabla dos veces, con dos alias distintos, para comparar cada empleado con la fila de su jefe.","La condición correcta conecta el JefeID del empleado con el EmpleadoID (no el JefeID) de la otra copia de la tabla."],
+},
+];
+
+const EXPERTO = [
+{
+  id:'E1', emoji:'🥇', title:'ROW_NUMBER() OVER',
+  mission:'🥇 El director quiere numerar los pedidos del 1 al 8, del más grande al más chico, para armar un ranking general.',
+  tables:['pedidos'],
+  blocks:[
+    {id:'E1b1', text:"SELECT PedidoID, Total, ROW_NUMBER() OVER (ORDER BY Total DESC) AS Posicion", correct:true},
+    {id:'E1b2', text:"FROM Pedidos", correct:true},
+    {id:'E1b3', text:"SELECT PedidoID, Total, ROW_NUMBER() AS Posicion", correct:false, why:"ROW_NUMBER() exige una cláusula OVER(...) que indique el orden; sin ella, SQL Server lanza un error de sintaxis."},
+    {id:'E1b4', text:"SELECT PedidoID, Total, ROW_NUMBER() OVER (ORDER BY Total ASC) AS Posicion", correct:false, why:"Con ASC, la posición 1 sería el pedido MÁS PEQUEÑO, no el más grande como pidió el director."},
+  ],
+  solution:['E1b1','E1b2'],
+  result:{columns:['PedidoID','Total','Posicion'], rows:[
+    [106,310000,1],[103,230000,2],[101,150000,3],[105,120000,4],[107,95000,5],[102,89000,6],[108,75000,7],[104,45000,8],
+  ]},
+  explanation:"ROW_NUMBER() OVER (ORDER BY Total DESC) asigna un número consecutivo (1, 2, 3...) a cada fila, siguiendo el orden que definas dentro de OVER — sin necesidad de un GROUP BY.",
+  bestPractice:"🏅 Buena práctica: ROW_NUMBER siempre necesita un ORDER BY dentro de OVER(); ese orden define qué fila recibe el número 1.",
+  hints:["ROW_NUMBER() no funciona sola: necesita OVER (ORDER BY ...) para saber cómo numerar.","Revisa la dirección del ORDER BY dentro de OVER: ¿ASC o DESC te da el más grande primero?"],
+},
+{
+  id:'E2', emoji:'🏆', title:'RANK() con PARTITION BY',
+  mission:'🏆 Ventas quiere un ranking de pedidos POR CLIENTE (no general), para ver cuál fue el pedido más grande de cada cliente.',
+  tables:['pedidos'],
+  blocks:[
+    {id:'E2b1', text:"SELECT ClienteID, PedidoID, Total, RANK() OVER (PARTITION BY ClienteID ORDER BY Total DESC) AS Posicion", correct:true},
+    {id:'E2b2', text:"FROM Pedidos", correct:true},
+    {id:'E2b3', text:"SELECT ClienteID, PedidoID, Total, RANK() OVER (ORDER BY Total DESC) AS Posicion", correct:false, why:"Sin PARTITION BY ClienteID, el ranking es GENERAL sobre todos los pedidos, no reiniciado para cada cliente por separado."},
+    {id:'E2b4', text:"SELECT ClienteID, PedidoID, Total, RANK() OVER (PARTITION BY Total ORDER BY ClienteID DESC) AS Posicion", correct:false, why:"PARTITION BY y ORDER BY están invertidos: particionar por Total no agrupa por cliente, y ordenar por ClienteID no refleja cuál pedido es más grande."},
+  ],
+  solution:['E2b1','E2b2'],
+  result:{columns:['ClienteID','PedidoID','Total','Posicion'], rows:[
+    [1,103,230000,1],[1,101,150000,2],[2,105,120000,1],[2,102,89000,2],[3,104,45000,1],
+    [4,106,310000,1],[4,107,95000,2],[6,108,75000,1],
+  ]},
+  explanation:"PARTITION BY ClienteID reinicia el ranking para cada cliente por separado; dentro de cada partición, ORDER BY Total DESC decide quién es la posición 1.",
+  bestPractice:"🏅 Buena práctica: piensa en PARTITION BY como un GROUP BY 'suave' para funciones de ventana: divide las filas en grupos, pero sin colapsarlas en una sola fila por grupo.",
+  hints:["Para que el ranking se reinicie por cliente, necesitas PARTITION BY ClienteID dentro de OVER().","Revisa qué columna va en PARTITION BY (agrupa) y cuál va en ORDER BY (ordena dentro del grupo)."],
+},
+{
+  id:'E3', emoji:'🧱', title:'CTE (WITH)',
+  mission:'🧱 El director pide un reporte en dos pasos: primero calcular el gasto total por cliente, y luego mostrar solo los que gastaron más de $150.000 — usando una CTE para que el reporte sea legible.',
+  tables:['pedidos'],
+  blocks:[
+    {id:'E3b1', text:"WITH GastoPorCliente AS (SELECT ClienteID, SUM(Total) AS GastoTotal FROM Pedidos WHERE Estado = 'Completado' GROUP BY ClienteID)", correct:true},
+    {id:'E3b2', text:"SELECT ClienteID, GastoTotal FROM GastoPorCliente WHERE GastoTotal > 150000", correct:true},
+    {id:'E3b3', text:"SELECT ClienteID, GastoTotal FROM GastoPorCliente HAVING GastoTotal > 150000", correct:false, why:"Sobre la CTE ya calculada, GastoTotal es una columna normal de esa consulta externa (no hay GROUP BY ahí), así que HAVING no es válido. Para filtrar una columna ya calculada se usa WHERE."},
+    {id:'E3b4', text:"SELECT ClienteID, GastoTotal FROM GastoPorCliente", correct:false, why:"Sin el WHERE final, muestra a TODOS los clientes con pedidos completados, no solo a los que superan los 150.000 que pidió el director."},
+  ],
+  solution:['E3b1','E3b2'],
+  result:{columns:['ClienteID','GastoTotal'], rows:[[4,405000]]},
+  explanation:"La CTE (WITH GastoPorCliente AS ...) calcula primero el gasto total por cliente y le da un nombre temporal a ese resultado. La consulta final trata GastoPorCliente como si fuera una tabla normal, y filtra con un simple WHERE — el cliente 1 queda justo fuera porque gastó exactamente 150.000, no más de 150.000.",
+  bestPractice:"🏅 Buena práctica: usa una CTE para dividir consultas complejas en pasos legibles, en vez de anidar subconsultas difíciles de leer.",
+  hints:["Una CTE se define con WITH nombre AS (...) y luego se usa como si fuera una tabla en la consulta de abajo.","Sobre una CTE ya calculada, GastoTotal es una columna normal — ¿esa se filtra con WHERE o con HAVING?"],
+},
+{
+  id:'E4', emoji:'📈', title:'Suma acumulada (SUM OVER)',
+  mission:'📈 Finanzas quiere ver, pedido por pedido en orden de fecha, cuánto llevaba acumulado el negocio en ventas totales (running total).',
+  tables:['pedidos'],
+  blocks:[
+    {id:'E4b1', text:"SELECT PedidoID, Fecha, Total, SUM(Total) OVER (ORDER BY Fecha) AS AcumuladoTotal", correct:true},
+    {id:'E4b2', text:"FROM Pedidos", correct:true},
+    {id:'E4b3', text:"SELECT PedidoID, Fecha, Total, SUM(Total) AS AcumuladoTotal", correct:false, why:"SUM(Total) sin OVER es una agregación normal: necesitaría GROUP BY y colapsaría todas las filas en una sola suma total, no un acumulado fila por fila."},
+    {id:'E4b4', text:"SELECT PedidoID, Fecha, Total, SUM(Total) OVER (ORDER BY Total) AS AcumuladoTotal", correct:false, why:"Ordenar por Total en vez de por Fecha rompe el orden cronológico: el 'acumulado' ya no sigue la línea de tiempo que pidió finanzas."},
+  ],
+  solution:['E4b1','E4b2'],
+  result:{columns:['PedidoID','Fecha','Total','AcumuladoTotal'], rows:[
+    [101,'2024-01-10',150000,150000],[102,'2024-01-12',89000,239000],[103,'2024-02-01',230000,469000],[104,'2024-02-05',45000,514000],
+    [105,'2024-03-01',120000,634000],[106,'2024-03-15',310000,944000],[107,'2024-03-20',95000,1039000],[108,'2024-04-01',75000,1114000],
+  ]},
+  explanation:"SUM(Total) OVER (ORDER BY Fecha) es una función de ventana: para cada fila, suma el Total de esa fila con todos los anteriores según el ORDER BY, sin colapsar las filas en una sola.",
+  bestPractice:"🏅 Buena práctica: cuando necesites un acumulado fila por fila (sin perder el detalle), usa una función de agregación con OVER(ORDER BY...) en vez de GROUP BY.",
+  hints:["Un 'running total' necesita SUM() con OVER(ORDER BY...), no un GROUP BY que colapsa las filas.","El acumulado debe seguir el orden cronológico: revisa por qué columna se ordena dentro de OVER()."],
+},
+{
+  id:'E5', emoji:'🗂️', title:'Conteo condicional (SUM + CASE)',
+  mission:'🗂️ El director quiere, en una sola fila por cliente, cuántos pedidos Completados y cuántos NO Completados tiene cada uno.',
+  tables:['pedidos'],
+  blocks:[
+    {id:'E5b1', text:"SELECT ClienteID, SUM(CASE WHEN Estado = 'Completado' THEN 1 ELSE 0 END) AS Completados, SUM(CASE WHEN Estado <> 'Completado' THEN 1 ELSE 0 END) AS NoCompletados", correct:true},
+    {id:'E5b2', text:"FROM Pedidos", correct:true},
+    {id:'E5b3', text:"GROUP BY ClienteID", correct:true},
+    {id:'E5b4', text:"SELECT ClienteID, COUNT(CASE WHEN Estado = 'Completado' THEN 1 ELSE 0 END) AS Completados", correct:false, why:"COUNT() cuenta CUALQUIER resultado no nulo del CASE, incluso los que devuelven 0. Por eso COUNT contaría TODOS los pedidos del cliente, no solo los completados. Con SUM sí funciona, porque suma 1 solo en los casos verdaderos."},
+    {id:'E5b5', text:"GROUP BY Estado", correct:false, why:"Agrupar por Estado te da una fila POR ESTADO (mezclando todos los clientes), no una fila POR CLIENTE como pidió el director."},
+  ],
+  solution:['E5b1','E5b2','E5b3'],
+  result:{columns:['ClienteID','Completados','NoCompletados'], rows:[[1,1,1],[2,1,1],[3,1,0],[4,2,0],[6,1,0]]},
+  explanation:"El patrón SUM(CASE WHEN condición THEN 1 ELSE 0 END) cuenta cuántas filas de cada grupo cumplen una condición específica, produciendo columnas separadas ('Completados', 'NoCompletados') a partir de un mismo GROUP BY.",
+  bestPractice:"🏅 Buena práctica: usa SUM(CASE WHEN...) —no COUNT(CASE WHEN...)— cuando el CASE puede devolver 0, porque COUNT cuenta filas con cualquier valor no nulo, incluyendo el 0.",
+  hints:["Necesitas un CASE que devuelva 1 o 0 según el estado, y luego sumar esos unos.","COUNT cuenta filas con cualquier valor (hasta el 0); SUM sí distingue entre sumar 1 o sumar 0."],
+},
+{
+  id:'E6', emoji:'📦', title:'JOIN triple + SUM',
+  mission:'📦 Compras quiere saber, por producto, cuántas unidades se han vendido en total entre todos los pedidos.',
+  tables:['detallepedido','productos'],
+  blocks:[
+    {id:'E6b1', text:"SELECT pr.NombreProducto, SUM(d.Cantidad) AS UnidadesVendidas", correct:true},
+    {id:'E6b2', text:"FROM DetallePedido AS d", correct:true},
+    {id:'E6b3', text:"INNER JOIN Productos AS pr ON d.ProductoID = pr.ProductoID", correct:true},
+    {id:'E6b4', text:"GROUP BY pr.NombreProducto", correct:true},
+    {id:'E6b5', text:"INNER JOIN Productos AS pr ON d.PedidoID = pr.ProductoID", correct:false, why:"Compara PedidoID contra ProductoID: son identificadores de conceptos distintos (pedidos vs. productos), así que el JOIN no representa ninguna relación real."},
+    {id:'E6b6', text:"SELECT pr.NombreProducto, SUM(d.ProductoID) AS UnidadesVendidas", correct:false, why:"Sumar d.ProductoID suma el ID del producto (un identificador), no la cantidad vendida — un número sin ningún sentido de negocio. La columna correcta para sumar es Cantidad."},
+  ],
+  solution:['E6b1','E6b2','E6b3','E6b4'],
+  result:{columns:['NombreProducto','UnidadesVendidas'], rows:[
+    ['Teclado Mecánico',3],['Mouse Inalámbrico',6],['Silla Ergonómica',1],['Monitor 24 Pulgadas',2],['Escritorio',1],['Lámpara LED',7],
+  ]},
+  explanation:"El JOIN conecta cada línea de DetallePedido con el producto correspondiente en Productos, comparando ProductoID en ambas tablas. GROUP BY pr.NombreProducto junta todas las líneas de un mismo producto, y SUM(d.Cantidad) suma las unidades vendidas en cada una.",
+  bestPractice:"🏅 Buena práctica: al unir tablas de detalle con tablas de catálogo, verifica siempre que el ON compare la llave foránea correcta (ProductoID con ProductoID), no columnas de otra relación.",
+  hints:["El JOIN debe comparar ProductoID en ambas tablas, no PedidoID contra ProductoID.","Para sumar unidades vendidas, la columna correcta es Cantidad, no el ID del producto."],
+},
+{
+  id:'E7', emoji:'🧠', title:'JOIN + GROUP BY + HAVING + ORDER BY',
+  mission:'🧠 El director quiere los clientes (por nombre) cuyo gasto total en pedidos Completados supera $100.000, ordenados de mayor a menor gasto.',
+  tables:['clientes','pedidos'],
+  blocks:[
+    {id:'E7b1', text:"SELECT c.Nombre, SUM(p.Total) AS GastoTotal", correct:true},
+    {id:'E7b2', text:"FROM Clientes AS c", correct:true},
+    {id:'E7b3', text:"INNER JOIN Pedidos AS p ON c.ClienteID = p.ClienteID", correct:true},
+    {id:'E7b4', text:"WHERE p.Estado = 'Completado'", correct:true},
+    {id:'E7b5', text:"GROUP BY c.Nombre", correct:true},
+    {id:'E7b6', text:"HAVING SUM(p.Total) > 100000", correct:true},
+    {id:'E7b7', text:"ORDER BY GastoTotal DESC", correct:true},
+    {id:'E7b8', text:"GROUP BY c.ClienteID", correct:false, why:"Si agrupas por ClienteID pero seleccionas c.Nombre sin agregarlo, SQL Server lo rechaza: toda columna no agregada del SELECT debe estar en el GROUP BY."},
+    {id:'E7b9', text:"HAVING p.Total > 100000", correct:false, why:"p.Total es la columna de UN pedido individual, no el gasto TOTAL del cliente. Para filtrar por la suma del grupo necesitas HAVING SUM(p.Total) > 100000."},
+  ],
+  solution:['E7b1','E7b2','E7b3','E7b4','E7b5','E7b6','E7b7'],
+  result:{columns:['Nombre','GastoTotal'], rows:[['Pedro Sánchez',405000],['Ana Torres',150000]]},
+  explanation:"El JOIN trae el nombre del cliente junto a cada pedido; WHERE descarta los pedidos no completados ANTES de agrupar; GROUP BY c.Nombre junta los pedidos de cada cliente; HAVING SUM(p.Total) > 100000 descarta los clientes cuyo gasto total no supera el umbral; y ORDER BY GastoTotal DESC ordena usando el alias ya calculado.",
+  bestPractice:"🏅 Buena práctica: cuando agrupas por una columna 'humana' (como el nombre), asegúrate de que sea la misma columna que usas en el SELECT sin agregar — o usa el ID y trae el nombre por separado si puede haber nombres repetidos.",
+  hints:["Recuerda el orden lógico completo: JOIN → WHERE (filas) → GROUP BY → HAVING (grupos) → SELECT → ORDER BY.","El filtro de $100.000 es sobre el gasto TOTAL del cliente (una suma), así que va en HAVING con SUM(), no sobre un pedido suelto."],
+},
+];
+
+const BOSS = [
+{
+  id:'X1', emoji:'👑', title:'BOSS: TOP + SUM + GROUP BY + HAVING',
+  mission:'👑 MISIÓN FINAL: el director quiere el TOP 3 de clientes con mayor gasto total, pero solo contando pedidos Completados, y solo si ese cliente gastó más de $100.000 en total.',
+  tables:['pedidos'],
+  blocks:[
+    {id:'X1b1', text:"SELECT TOP 3 ClienteID, SUM(Total) AS GastoTotal", correct:true},
+    {id:'X1b2', text:"FROM Pedidos", correct:true},
+    {id:'X1b3', text:"WHERE Estado = 'Completado'", correct:true},
+    {id:'X1b4', text:"GROUP BY ClienteID", correct:true},
+    {id:'X1b5', text:"HAVING SUM(Total) > 100000", correct:true},
+    {id:'X1b6', text:"ORDER BY GastoTotal DESC", correct:true},
+    {id:'X1b7', text:"HAVING Estado = 'Completado'", correct:false, why:"Estado no es una columna agregada ni forma parte del GROUP BY, así que filtrarla pertenece a WHERE, no a HAVING."},
+    {id:'X1b8', text:"WHERE SUM(Total) > 100000", correct:false, why:"SUM(Total) es una función agregada; en el momento en que WHERE se ejecuta, los grupos todavía no existen. SQL Server rechaza esta consulta con error."},
+    {id:'X1b9', text:"ORDER BY Total DESC", correct:false, why:"Después de GROUP BY, la columna Total 'suelta' ya no existe como tal — solo existe SUM(Total), aliasado como GastoTotal. Debes ordenar por el alias."},
+  ],
+  solution:['X1b1','X1b2','X1b3','X1b4','X1b5','X1b6'],
+  result:{columns:['ClienteID','GastoTotal'], rows:[[4,405000],[1,150000]]},
+  explanation:"Orden lógico completo: FROM lee la tabla → WHERE descarta pedidos no completados → GROUP BY agrupa lo que sobrevivió → HAVING descarta grupos cuyo gasto no supera el umbral → SELECT da forma y alias → ORDER BY ordena por el alias ya calculado → TOP 3 se queda con los primeros. Nota: solo 2 clientes calificaron, aunque pediste TOP 3 — HAVING ya los había descartado antes de llegar ahí.",
+  bestPractice:"🏅 Buena práctica final: memoriza el orden lógico FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY. WHERE filtra FILAS crudas; HAVING filtra GRUPOS ya agregados.",
+  hints:["Piensa en el orden lógico completo: primero descarta filas individuales (Estado), luego agrupa, luego descarta grupos completos por su suma.","Los filtros sobre SUM(), COUNT(), AVG() siempre van en HAVING, nunca en WHERE. Y para ordenar, usa el alias que definiste en el SELECT."],
+},
+{
+  id:'X2', emoji:'🚀', title:'BOSS: JOIN + HAVING + TOP con productos',
+  mission:'🚀 La gerencia general quiere el TOP 2 de productos más vendidos en unidades, pero solo contando productos que han aparecido en más de un pedido distinto, con el nombre del producto.',
+  tables:['detallepedido','productos'],
+  blocks:[
+    {id:'X2b1', text:"SELECT TOP 2 pr.NombreProducto, SUM(d.Cantidad) AS UnidadesVendidas, COUNT(DISTINCT d.PedidoID) AS PedidosDistintos", correct:true},
+    {id:'X2b2', text:"FROM DetallePedido AS d", correct:true},
+    {id:'X2b3', text:"INNER JOIN Productos AS pr ON d.ProductoID = pr.ProductoID", correct:true},
+    {id:'X2b4', text:"GROUP BY pr.NombreProducto", correct:true},
+    {id:'X2b5', text:"HAVING COUNT(DISTINCT d.PedidoID) > 1", correct:true},
+    {id:'X2b6', text:"ORDER BY UnidadesVendidas DESC", correct:true},
+    {id:'X2b7', text:"WHERE COUNT(DISTINCT d.PedidoID) > 1", correct:false, why:"COUNT es una función agregada: no puede evaluarse en WHERE, porque en ese momento los grupos todavía no existen. El filtro sobre un conteo agregado va en HAVING."},
+    {id:'X2b8', text:"HAVING COUNT(d.PedidoID) > 1", correct:false, why:"Sin DISTINCT, COUNT(d.PedidoID) cuenta LÍNEAS de detalle, no pedidos distintos. Si un mismo producto apareciera dos veces en el mismo pedido, se contaría como 2 pedidos aunque fuera solo uno — por eso se necesita COUNT(DISTINCT ...) para contar pedidos realmente distintos."},
+  ],
+  solution:['X2b1','X2b2','X2b3','X2b4','X2b5','X2b6'],
+  result:{columns:['NombreProducto','UnidadesVendidas','PedidosDistintos'], rows:[['Lámpara LED',7,3],['Mouse Inalámbrico',6,3]]},
+  explanation:"El JOIN conecta cada línea de detalle con su producto. GROUP BY agrupa por producto; HAVING COUNT(DISTINCT d.PedidoID) > 1 descarta los productos que solo aparecieron en un único pedido (Silla y Escritorio quedan fuera). Entre los que sobreviven, ORDER BY UnidadesVendidas DESC + TOP 2 se queda con los dos más vendidos: Lámpara LED y Mouse Inalámbrico.",
+  bestPractice:"🏅 Buena práctica: usa COUNT(DISTINCT columna) cuando necesites contar valores ÚNICOS (como pedidos distintos), no solo filas — evita sobre-contar cuando hay repeticiones dentro del mismo grupo.",
+  hints:["El conteo de pedidos distintos es un agregado: solo puede filtrarse con HAVING, nunca con WHERE.","Para contar pedidos realmente distintos (y no líneas repetidas), necesitas COUNT(DISTINCT ...), no un COUNT simple."],
+},
+{
+  id:'X3', emoji:'🛡️', title:'BOSS: CTE + ROW_NUMBER (último pedido por cliente)',
+  mission:'🛡️ La junta directiva quiere, para CADA cliente, su pedido MÁS RECIENTE (por fecha) con su total, en una sola consulta usando una CTE con ROW_NUMBER.',
+  tables:['pedidos'],
+  blocks:[
+    {id:'X3b1', text:"WITH Ranking AS (SELECT ClienteID, PedidoID, Fecha, Total, ROW_NUMBER() OVER (PARTITION BY ClienteID ORDER BY Fecha DESC) AS Orden FROM Pedidos)", correct:true},
+    {id:'X3b2', text:"SELECT ClienteID, PedidoID, Fecha, Total FROM Ranking WHERE Orden = 1", correct:true},
+    {id:'X3b3', text:"SELECT ClienteID, PedidoID, Fecha, Total FROM Ranking HAVING Orden = 1", correct:false, why:"Sobre la CTE ya calculada, Orden es una columna normal de esa consulta externa (sin GROUP BY ahí), así que se filtra con WHERE, no con HAVING."},
+    {id:'X3b4', text:"ROW_NUMBER() OVER (ORDER BY Fecha DESC) AS Orden", correct:false, why:"Sin PARTITION BY ClienteID, la numeración es GLOBAL sobre todos los pedidos del negocio. El filtro Orden = 1 solo dejaría el pedido más reciente de TODA la empresa, no uno por cada cliente."},
+  ],
+  solution:['X3b1','X3b2'],
+  result:{columns:['ClienteID','PedidoID','Fecha','Total'], rows:[
+    [1,103,'2024-02-01',230000],[2,105,'2024-03-01',120000],[3,104,'2024-02-05',45000],[4,107,'2024-03-20',95000],[6,108,'2024-04-01',75000],
+  ]},
+  explanation:"La CTE numera los pedidos de cada cliente por separado (PARTITION BY ClienteID), del más reciente (Orden 1) al más antiguo, gracias a ORDER BY Fecha DESC dentro de OVER(). La consulta final se queda solo con Orden = 1: el pedido más reciente de cada cliente.",
+  bestPractice:"🏅 Buena práctica: combinar CTE + ROW_NUMBER() con PARTITION BY es el patrón estándar en SQL Server para preguntas de tipo 'el último/primero/mejor registro de cada grupo'.",
+  hints:["PARTITION BY ClienteID hace que la numeración se reinicie para cada cliente por separado.","Sobre la CTE ya calculada, Orden es una columna normal: se filtra con WHERE, igual que cualquier otra columna."],
+},
+];
+
+const ALL_LEVELS = [...BASICO, ...INTERMEDIO, ...AVANZADO, ...EXPERTO, ...BOSS];
+
+const TIER_CONFIG = [
+  {key:'basico', name:'Básico', color:'var(--tier-basico)', dot:'🔵', startTile:1, count:4, pool:BASICO},
+  {key:'intermedio', name:'Intermedio', color:'var(--tier-intermedio)', dot:'🟢', startTile:5, count:4, pool:INTERMEDIO},
+  {key:'avanzado', name:'Avanzado', color:'var(--tier-avanzado)', dot:'🟣', startTile:9, count:5, pool:AVANZADO},
+  {key:'experto', name:'Experto', color:'var(--tier-experto)', dot:'🔴', startTile:14, count:4, pool:EXPERTO},
+  {key:'boss', name:'Boss Final', color:'var(--tier-boss)', dot:'🟡', startTile:18, count:1, pool:BOSS},
+];
+const TOTAL_TILES = TIER_CONFIG.reduce((sum,t)=>sum+t.count,0);
+const SNAKES = {4:2, 8:5, 13:9, 17:11, 18:14};
+const STORAGE_KEY = 'sqlAdventureSave_v2';
 
 /* =========================================================
    ESTADO
    ========================================================= */
 function defaultState(){
-  return {level:1, xp:0, shields:0, shieldMilestone:0, wrongAttempts:0, streak:0, placed:[], bank:[], resultShown:null, finished:false};
+  return {tile:1, run:null, xp:0, shields:0, shieldMilestone:0, wrongAttempts:0, streak:0, placed:[], bank:[], resultShown:null, finished:false};
 }
 let state = defaultState();
 let firstPositioning = true;
@@ -464,24 +974,43 @@ let firstPositioning = true;
 /* =========================================================
    UTILIDADES
    ========================================================= */
-function getLevel(n){ return LEVELS.find(l=>l.id===n); }
+function getLevel(id){ return ALL_LEVELS.find(l=>l.id===id); }
+function getTierForTile(tilePos){ return TIER_CONFIG.find(t=>tilePos>=t.startTile && tilePos<t.startTile+t.count); }
+function currentLevel(){ return getLevel(state.run[state.tile-1]); }
 function shuffle(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function arraysEqual(a,b){ return a.length===b.length && a.every((v,i)=>v===b[i]); }
 function escapeHtml(str){ return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function saveGame(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({level:state.level,xp:state.xp,shields:state.shields,shieldMilestone:state.shieldMilestone,streak:state.streak,finished:state.finished})); }catch(e){} }
+function generateRun(){
+  let run=[];
+  TIER_CONFIG.forEach(t=>{ const picked=shuffle(t.pool).slice(0,t.count).map(l=>l.id); run=run.concat(picked); });
+  return run;
+}
+function buildBoustrophedonOrder(n){
+  const order=[]; let row=0; let i=1;
+  while(i<=n){
+    const rowNums=[];
+    for(let c=0;c<4 && i<=n;c++){ rowNums.push(i); i++; }
+    if(row%2===1) rowNums.reverse();
+    order.push(...rowNums);
+    row++;
+  }
+  return order;
+}
+function saveGame(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({tile:state.tile, run:state.run, xp:state.xp, shields:state.shields, shieldMilestone:state.shieldMilestone, streak:state.streak, finished:state.finished})); }catch(e){} }
 function loadGame(){ try{ const raw=localStorage.getItem(STORAGE_KEY); if(!raw) return null; return JSON.parse(raw); }catch(e){ return null; } }
 
 /* =========================================================
    TABLERO
    ========================================================= */
 function buildBoardOnce(){
-  const order=[1,2,3,4,8,7,6,5];
+  const order=buildBoustrophedonOrder(TOTAL_TILES);
   const board=document.getElementById('board');
   board.innerHTML='';
   order.forEach(n=>{
-    const lvl=getLevel(n);
+    const lvl=getLevel(state.run[n-1]);
+    const tier=getTierForTile(n);
     const tile=document.createElement('div');
-    tile.className='tile';
+    tile.className='tile tier-'+tier.key;
     tile.id='tile-'+n;
     const snakeTo=SNAKES[n];
     tile.innerHTML = `<span class="tile-num">${n}</span><span class="tile-emoji">${lvl.emoji}</span>${snakeTo?`<span class="tile-snake">🐍→${snakeTo}</span>`:''}`;
@@ -491,10 +1020,14 @@ function buildBoardOnce(){
   token.id='token';
   token.textContent='🚀';
   board.appendChild(token);
+
+  document.getElementById('statTotal').textContent=TOTAL_TILES;
+  document.getElementById('bankInfo').textContent=`🎲 Banco de ${ALL_LEVELS.length} ejercicios · cada partida sortea un recorrido distinto`;
+  document.getElementById('tierKey').innerHTML = TIER_CONFIG.map(t=>`<span><span class="tier-dot" style="background:${t.color}"></span>${t.name}</span>`).join('');
 }
 
 function positionToken(instant){
-  const tileEl=document.getElementById('tile-'+state.level);
+  const tileEl=document.getElementById('tile-'+state.tile);
   const token=document.getElementById('token');
   if(!tileEl || !token) return;
   if(instant) token.classList.add('no-anim');
@@ -504,12 +1037,12 @@ function positionToken(instant){
 }
 
 function updateBoardVisuals(){
-  for(let n=1;n<=8;n++){
+  for(let n=1;n<=TOTAL_TILES;n++){
     const t=document.getElementById('tile-'+n);
     if(!t) continue;
     t.classList.remove('active','visited','locked');
-    if(n<state.level) t.classList.add('visited');
-    else if(n===state.level) t.classList.add('active');
+    if(n<state.tile) t.classList.add('visited');
+    else if(n===state.tile) t.classList.add('active');
     else t.classList.add('locked');
   }
   positionToken(firstPositioning);
@@ -522,20 +1055,22 @@ function updateBoardVisuals(){
 function renderTable(tableDef, opts={}){
   const {animate=false, icon='📄', name} = opts;
   const title = name || tableDef.name || '';
-  const rows = tableDef.rows.map((r,i)=>`<tr ${animate?`class="row-anim" style="animation-delay:${(i*0.07).toFixed(2)}s"`:''}>${r.map(c=>`<td>${escapeHtml(String(c))}</td>`).join('')}</tr>`).join('');
+  const rows = tableDef.rows.map((r,i)=>`<tr ${animate?`class="row-anim" style="animation-delay:${(i*0.07).toFixed(2)}s"`:''}>${r.map(c=>`<td>${c===null||c===undefined?'<em>NULL</em>':escapeHtml(String(c))}</td>`).join('')}</tr>`).join('');
   const thead = tableDef.columns.map(c=>`<th>${escapeHtml(c)}</th>`).join('');
   return `<div class="table-card"><div class="table-title">${icon} ${escapeHtml(title)}</div><div class="table-scroll"><table><thead><tr>${thead}</tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
 
 function renderMission(){
-  const lvl=getLevel(state.level);
-  const badgeText = lvl.boss ? '👑 BOSS FINAL' : (lvl.snake ? '🐍 Nivel con serpiente' : 'Nivel '+lvl.id);
+  const lvl=currentLevel();
+  const tier=getTierForTile(state.tile);
+  const isBoss = tier.key==='boss';
+  const badgeText = isBoss ? '👑 BOSS FINAL' : (SNAKES[state.tile] ? `🐍 ${tier.name} · casilla con serpiente` : tier.name);
   document.getElementById('missionPanel').innerHTML = `
     <div class="mission-head">
       <span class="mission-emoji">${lvl.emoji}</span>
       <div>
-        <h2>${escapeHtml(lvl.title)}</h2>
-        <span class="badge ${lvl.snake?'badge-snake':''}">${badgeText}</span>
+        <h2>Nivel ${state.tile} · ${escapeHtml(lvl.title)}</h2>
+        <span class="badge ${SNAKES[state.tile]?'badge-snake':''} ${isBoss?'badge-boss':''}">${badgeText}</span>
       </div>
     </div>
     <p class="mission-text">${lvl.mission}</p>
@@ -543,7 +1078,7 @@ function renderMission(){
 }
 
 function renderData(){
-  const lvl=getLevel(state.level);
+  const lvl=currentLevel();
   const html = lvl.tables.map(key=>renderTable(TABLES[key])).join('');
   document.getElementById('dataPanel').innerHTML = `<h3 class="panel-subtitle">📄 Datos disponibles</h3>${html}`;
 }
@@ -572,7 +1107,8 @@ function renderBuilder(){
 function renderFeedback(){
   const panel=document.getElementById('feedbackPanel');
   if(!state.resultShown){ panel.innerHTML=''; return; }
-  const lvl=getLevel(state.level);
+  const lvl=currentLevel();
+  const isLast = state.tile===TOTAL_TILES;
   if(state.resultShown.type==='success'){
     const {gained, firstTry} = state.resultShown;
     const traps = lvl.blocks.filter(b=>!b.correct);
@@ -586,13 +1122,14 @@ function renderFeedback(){
         <p>${lvl.explanation}</p>
         ${traps.length?`<h4 class="panel-subtitle">🚫 Por qué las otras opciones no servían</h4><ul class="trap-list">${traps.map(t=>`<li><code>${escapeHtml(t.text)}</code> — ${t.why}</li>`).join('')}</ul>`:''}
         <div class="best-practice">${lvl.bestPractice}</div>
-        <button class="btn primary big" data-action="next-level">${lvl.id===8?'🏁 Finalizar la aventura':'➡️ Siguiente nivel'}</button>
+        <button class="btn primary big" data-action="next-level">${isLast?'🏁 Finalizar la aventura':'➡️ Siguiente nivel'}</button>
       </div>`;
   } else {
     const {trapWhys, hint} = state.resultShown;
-    const snakeWarn = lvl.snake
-      ? `⚠️ ¡Cuidado! Este nivel tiene una serpiente grande: un fallo más y caerás hasta el nivel ${SNAKES[lvl.id]}.`
-      : `⚠️ Un fallo más y retrocederás un nivel.`;
+    const snakeTarget = SNAKES[state.tile];
+    const snakeWarn = snakeTarget
+      ? `⚠️ ¡Cuidado! Esta casilla tiene una serpiente: un fallo más y caerás hasta el nivel ${snakeTarget}.`
+      : `⚠️ Un fallo más y retrocederás de nivel.`;
     panel.innerHTML = `
       <div class="card feedback fail-card">
         <div class="feedback-head">❌ <span>Todavía no es correcto</span></div>
@@ -604,7 +1141,7 @@ function renderFeedback(){
 }
 
 function updateHeader(){
-  document.getElementById('statLevel').textContent=state.level;
+  document.getElementById('statLevel').textContent=state.tile;
   document.getElementById('statXP').textContent=state.xp;
   document.getElementById('statStreak').textContent=state.streak;
   document.getElementById('statShields').textContent=state.shields;
@@ -623,12 +1160,12 @@ function showFinishScreen(){
     <div class="card finish-card">
       <div class="finish-emoji">🏅</div>
       <h2>¡Felicitaciones, Analista SQL!</h2>
-      <p>Completaste las 8 misiones y dominaste SELECT, WHERE, DISTINCT, GROUP BY, JOIN, anti-JOIN, subconsultas y TOP — igual que un analista de datos profesional en SQL Server.</p>
+      <p>Completaste las ${TOTAL_TILES} casillas del tablero y dominaste SELECT, WHERE, JOIN, subconsultas, CASE, funciones de fecha y texto, CTEs y funciones de ventana — igual que un analista de datos profesional en SQL Server.</p>
       <div class="finish-stats">
         <div>⚡ XP total: <b>${state.xp}</b></div>
         <div>🛡️ Escudos acumulados: <b>${state.shields}</b></div>
       </div>
-      <button class="btn primary big" data-action="restart-game">🔄 Jugar de nuevo</button>
+      <button class="btn primary big" data-action="restart-game">🔄 Jugar de nuevo (nuevo recorrido)</button>
     </div>`;
 }
 
@@ -679,12 +1216,12 @@ function burstConfetti(n=24){
 /* =========================================================
    LÓGICA DEL JUEGO
    ========================================================= */
-function newLevelInstance(n){
-  state.level=n;
+function newLevelInstance(tilePos){
+  state.tile=tilePos;
   state.wrongAttempts=0;
   state.placed=[];
   state.resultShown=null;
-  const lvl=getLevel(n);
+  const lvl=currentLevel();
   state.bank=shuffle(lvl.blocks.map(b=>({...b})));
   saveGame();
   fullRender();
@@ -733,7 +1270,7 @@ function clearBlocks(){
 function execute(){
   if(state.resultShown && state.resultShown.type==='success') return;
   if(!state.placed.length) return;
-  const lvl=getLevel(state.level);
+  const lvl=currentLevel();
   const correct=arraysEqual(state.placed, lvl.solution);
   if(correct) handleSuccess(lvl);
   else handleFail(lvl);
@@ -741,7 +1278,7 @@ function execute(){
 
 function handleSuccess(lvl){
   const firstTry = state.wrongAttempts===0;
-  const gained = 30 + lvl.id*10 + (firstTry?15:0);
+  const gained = 30 + state.tile*8 + (firstTry?15:0);
   addXP(gained);
   if(firstTry) state.streak++; else state.streak=0;
   state.resultShown={type:'success', gained, firstTry};
@@ -762,13 +1299,13 @@ function handleFail(lvl){
   if(state.wrongAttempts>=2){
     if(state.shields>0){
       state.shields--;
-      showToast(`🛡️ ¡Tu escudo absorbió la caída! Sigues en el nivel ${lvl.id}. Vuelve a intentarlo.`, 'shield');
-      newLevelInstance(lvl.id);
+      showToast(`🛡️ ¡Tu escudo absorbió la caída! Sigues en el nivel ${state.tile}. Vuelve a intentarlo.`, 'shield');
+      newLevelInstance(state.tile);
       return;
     } else {
-      const target = SNAKES[lvl.id] || Math.max(1, lvl.id-1);
+      const target = SNAKES[state.tile] || Math.max(1, state.tile-1);
       state.streak=0;
-      showToast(`🐍 ¡Caíste en una serpiente! Bajas del nivel ${lvl.id} al nivel ${target}.\n💡 ${hint}`, 'snake');
+      showToast(`🐍 ¡Caíste en una serpiente! Bajas del nivel ${state.tile} al nivel ${target}.\n💡 ${hint}`, 'snake');
       newLevelInstance(target);
       return;
     }
@@ -779,30 +1316,32 @@ function handleFail(lvl){
 }
 
 function goNext(){
-  const lvl=getLevel(state.level);
-  if(lvl.id===8){
+  if(state.tile===TOTAL_TILES){
     state.finished=true;
     saveGame();
     fullRender();
     burstConfetti(70);
     return;
   }
-  let next = state.level+1;
+  let next = state.tile+1;
   let ladder=false;
   if(state.streak>=2){
-    next = Math.min(8, state.level+2);
+    next = Math.min(TOTAL_TILES, state.tile+2);
     state.streak=0;
     ladder=true;
   }
-  const prev = state.level;
+  const prev = state.tile;
   newLevelInstance(next);
   if(ladder) showToast(`🪜 ¡Racha perfecta! Saltaste del nivel ${prev} directo al ${next}.`, 'ladder');
 }
 
 function restartGame(){
-  if(!confirm('¿Seguro que quieres reiniciar todo tu progreso?')) return;
+  if(!confirm('¿Empezar una nueva partida? Se sorteará un recorrido distinto por el tablero y se perderá el progreso actual.')) return;
   try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
   state = defaultState();
+  state.run = generateRun();
+  buildBoardOnce();
+  firstPositioning = true;
   newLevelInstance(1);
 }
 
@@ -831,21 +1370,25 @@ window.addEventListener('resize', ()=>positionToken(true));
    INICIO
    ========================================================= */
 function init(){
-  buildBoardOnce();
-  positionToken(true);
   const saved = loadGame();
-  if(saved){
+  let validSaved = saved && Array.isArray(saved.run) && saved.run.length===TOTAL_TILES && saved.run.every(id=>!!getLevel(id));
+  if(validSaved){
+    state.run = saved.run;
     state.xp = saved.xp||0;
     state.shields = saved.shields||0;
     state.shieldMilestone = saved.shieldMilestone||0;
     state.streak = saved.streak||0;
     state.finished = !!saved.finished;
-    state.level = saved.level||1;
+    state.tile = saved.tile||1;
+  } else {
+    state.run = generateRun();
   }
+  buildBoardOnce();
+  positionToken(true);
   if(state.finished){
     fullRender();
   } else {
-    newLevelInstance(state.level||1);
+    newLevelInstance(state.tile||1);
   }
 }
 document.addEventListener('DOMContentLoaded', init);
