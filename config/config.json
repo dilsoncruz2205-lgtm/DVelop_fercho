@@ -1,0 +1,37 @@
+{
+  "entrada": {
+    "carpeta": "C:\\Datos\\Entrada",
+    "patron_archivo": "*.txt",
+    "seleccion": "mas_reciente"
+  },
+  "salida": {
+    "carpeta_procesados": "C:\\Datos\\Procesados",
+    "carpeta_historico": "C:\\Datos\\Historico",
+    "sufijo_procesado": "_LISTO"
+  },
+  "archivo": {
+    "delimitador": "~",
+    "encabezado_tiene_titulos": true,
+    "texto_a_eliminar_encabezado": "\"\"\"",
+    "encoding_entrada": "utf-8-sig",
+    "salto_de_linea": "CRLF",
+    "escribir_bom": true
+  },
+  "sql": {
+    "metodo_carga": "bulk_insert",
+    "driver": "ODBC Driver 17 for SQL Server",
+    "servidor": "localhost",
+    "base_datos": "MiBaseDeDatos",
+    "tabla_destino": "dbo.MiTablaStaging",
+    "autenticacion_windows": true,
+    "usuario": "",
+    "password": "",
+    "truncar_antes_de_cargar": true,
+    "timeout_segundos": 600,
+    "tamano_lote": 10000
+  },
+  "log": {
+    "carpeta": "C:\\Datos\\Logs",
+    "nivel": "INFO"
+  }
+}

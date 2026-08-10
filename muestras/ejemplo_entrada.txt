@@ -1,0 +1,4 @@
+"""Codigo"""~"""Nombre"""~"""Monto"""
+001~Producto A~1500.50
+002~Producto B~2300.00
+003~Producto C~980.75

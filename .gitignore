@@ -1,0 +1,14 @@
+# Logs generados en cada ejecución
+logs/*.log
+
+# Archivos procesados / de prueba
+muestras/procesados/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Config con credenciales reales (usa config.json solo con auth de Windows)
+config/config.local.json
